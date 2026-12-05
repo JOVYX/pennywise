@@ -220,14 +220,14 @@ export const SettingsView: React.FC = () => {
   };
 
   return (
-    <div className="divide-y divide-gray-100 px-5 pb-8 max-w-md mx-auto">
+    <div className="divide-y divide-gray-100 dark:divide-white/[0.07] px-5 pb-8 max-w-md mx-auto">
       {/* Toast Feedback */}
       {feedbackMsg && (
         <div
           className={`mt-3 p-3 text-xs font-semibold rounded-xl flex items-center justify-between ${
             feedbackMsg.error
-              ? 'bg-red-50 text-red-700'
-              : 'bg-emerald-50 text-emerald-700'
+              ? 'bg-red-50 dark:bg-rose-500/15 text-red-700 dark:text-rose-300'
+              : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
           }`}
         >
           <span>{feedbackMsg.text}</span>
@@ -239,15 +239,36 @@ export const SettingsView: React.FC = () => {
 
       {/* Preferences & Theme */}
       <div className="py-5 space-y-4">
-        <h3 className="text-xs font-semibold text-gray-500">
+        <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400">
           Preferences & Display
         </h3>
+
+        {/* Appearance: Light / Dark / System */}
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-sm font-semibold text-[#111827] dark:text-white">Appearance</span>
+          <div className="flex items-center bg-[#F3F4F6] dark:bg-[#161B22] p-0.5 rounded-full text-xs font-medium">
+            {(['light', 'dark', 'system'] as const).map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => updateSettings({ theme: t })}
+                className={`px-3 py-1 rounded-full capitalize transition-colors ${
+                  settings.theme === t
+                    ? 'bg-white dark:bg-[#21262D] text-[#111827] dark:text-white font-semibold shadow-xs'
+                    : 'text-gray-500 dark:text-gray-400 hover:text-[#111827] dark:hover:text-white'
+                }`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </div>
 
         {/* Currency Precision: Show Paise */}
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-sm font-semibold text-[#111827] block">Show paise</span>
-            <span className="text-xs text-gray-500">
+            <span className="text-sm font-semibold text-[#111827] dark:text-white block">Show paise</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">
               Display decimals like ₹1,250.50
             </span>
           </div>
@@ -255,26 +276,26 @@ export const SettingsView: React.FC = () => {
             type="button"
             onClick={() => updateSettings({ showPaise: !settings.showPaise })}
             className={`w-11 h-6 rounded-full transition-colors p-0.5 flex items-center ${
-              settings.showPaise ? 'bg-[#111827] justify-end' : 'bg-gray-200 justify-start'
+              settings.showPaise ? 'bg-[#111827] dark:bg-white justify-end' : 'bg-gray-200 dark:bg-[#21262D] justify-start'
             }`}
           >
-            <div className="w-5 h-5 rounded-full bg-white shadow" />
+            <div className="w-5 h-5 rounded-full bg-white dark:bg-[#0D1117] shadow" />
           </button>
         </div>
 
         {/* Next Expected Income Date */}
-        <div className="pt-3 border-t border-gray-100">
-          <label className="text-xs font-semibold text-[#111827] block mb-1">
+        <div className="pt-3 border-t border-gray-100 dark:border-white/[0.07]">
+          <label className="text-xs font-semibold text-[#111827] dark:text-white block mb-1">
             Next expected income date
           </label>
-          <span className="text-xs text-gray-500 block mb-2">
+          <span className="text-xs text-gray-500 dark:text-gray-400 block mb-2">
             Used to calculate your daily spending budget
           </span>
           <input
             type="date"
             value={settings.nextExpectedIncomeDate || ''}
             onChange={(e) => updateSettings({ nextExpectedIncomeDate: e.target.value })}
-            className="w-full bg-[#F3F4F6] rounded-xl px-3 py-2 text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-gray-200"
+            className="w-full bg-[#F3F4F6] dark:bg-[#161B22] rounded-xl px-3 py-2 text-xs text-[#111827] dark:text-white focus:outline-none focus:ring-2 focus:ring-gray-200 dark:focus:ring-white/10"
           />
         </div>
       </div>
@@ -282,20 +303,20 @@ export const SettingsView: React.FC = () => {
       {/* Account Management */}
       <div className="py-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold text-gray-500">
+          <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400">
             Accounts
           </h3>
           <button
             type="button"
             onClick={() => setIsAddAccountOpen(true)}
-            className="text-xs font-semibold text-emerald-700 flex items-center gap-1 hover:text-emerald-800 transition-colors"
+            className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 flex items-center gap-1 hover:text-emerald-800 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
             Add account
           </button>
         </div>
 
-        <div className="divide-y divide-gray-100">
+        <div className="divide-y divide-gray-100 dark:divide-white/[0.07]">
           {accounts.map((acc) => (
             <div
               key={acc.id}
@@ -307,11 +328,11 @@ export const SettingsView: React.FC = () => {
                   style={{ backgroundColor: acc.color || '#059669' }}
                 />
                 <div>
-                  <div className="text-sm font-semibold text-[#111827]">{acc.name}</div>
-                  <span className="text-xs text-gray-500 capitalize">{acc.type}</span>
+                  <div className="text-sm font-semibold text-[#111827] dark:text-white">{acc.name}</div>
+                  <span className="text-xs text-gray-500 dark:text-gray-400 capitalize">{acc.type}</span>
                 </div>
               </div>
-              <span className="text-sm font-semibold text-[#111827] tabular-nums">
+              <span className="text-sm font-semibold text-[#111827] dark:text-white tabular-nums">
                 {formatINR(acc.openingBalancePaise)}
               </span>
             </div>
@@ -322,12 +343,12 @@ export const SettingsView: React.FC = () => {
       {/* App Lock & Security */}
       <div className="py-5 space-y-3">
         <div className="flex items-center gap-2.5">
-          <Lock className="w-4 h-4 text-[#111827] shrink-0" />
+          <Lock className="w-4 h-4 text-[#111827] dark:text-white shrink-0" />
           <div>
-            <h3 className="text-xs font-semibold text-[#111827]">
+            <h3 className="text-xs font-semibold text-[#111827] dark:text-white">
               App Lock
             </h3>
-            <p className="text-xs text-gray-500">Privacy screen for local data</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Privacy screen for local data</p>
           </div>
         </div>
 

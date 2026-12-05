@@ -40,16 +40,16 @@ export const ActionableInsightCard: React.FC = () => {
 
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between gap-2 mb-0.5">
-          <h4 className="text-xs font-semibold text-[#111827] truncate">
+          <h4 className="text-xs font-semibold text-[#111827] dark:text-white truncate">
             {topInsight.title}
           </h4>
           {topInsight.estimatedMonthlySavingsPaise && (
-            <span className="text-xs font-semibold text-emerald-700 tabular-nums shrink-0">
+            <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums shrink-0">
               ~₹{Math.floor(topInsight.estimatedMonthlySavingsPaise / 100)}/mo
             </span>
           )}
         </div>
-        <p className="text-xs text-gray-500 leading-relaxed">
+        <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
           {topInsight.description}
         </p>
       </div>

@@ -110,10 +110,10 @@ export const InsightsView: React.FC = () => {
   }, [transactions, categories, currentMonth, financialSummary, debts, recurringRules]);
 
   return (
-    <div className="divide-y divide-gray-100 px-5 pb-8 max-w-md mx-auto">
+    <div className="divide-y divide-gray-100 dark:divide-white/[0.07] px-5 pb-8 max-w-md mx-auto">
       {/* Range Filter Segmented Control */}
       <div className="py-4">
-        <div className="flex items-center bg-[#F3F4F6] p-1 rounded-full text-xs font-semibold">
+        <div className="flex items-center bg-[#F3F4F6] dark:bg-[#161B22] p-1 rounded-full text-xs font-semibold">
           {[
             { id: 'this-month', label: 'This Month' },
             { id: 'last-3-months', label: '3 Months' },
@@ -125,8 +125,8 @@ export const InsightsView: React.FC = () => {
               onClick={() => setTimeRange(r.id as any)}
               className={`flex-1 py-1.5 rounded-full transition-colors ${
                 timeRange === r.id
-                  ? 'bg-white text-[#111827] shadow-xs'
-                  : 'text-gray-500 hover:text-[#111827]'
+                  ? 'bg-white dark:bg-[#21262D] text-[#111827] dark:text-white shadow-xs'
+                  : 'text-gray-500 dark:text-gray-400 hover:text-[#111827] dark:hover:text-white'
               }`}
             >
               {r.label}
@@ -138,10 +138,10 @@ export const InsightsView: React.FC = () => {
       {/* Income vs Expense Bar Chart */}
       <div className="py-5">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-xs font-semibold text-gray-500">
+          <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400">
             Income vs expenses
           </h3>
-          <span className="text-xs font-semibold text-emerald-700 tabular-nums">
+          <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
             Net {formatINR(
               Math.max(
                 0,
@@ -177,7 +177,7 @@ export const InsightsView: React.FC = () => {
       {/* Category Breakdown Donut */}
       {categoryData.length > 0 && (
         <div className="py-5">
-          <h3 className="text-xs font-semibold text-gray-500 mb-3">
+          <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">
             Spending by category
           </h3>
 
@@ -214,16 +214,16 @@ export const InsightsView: React.FC = () => {
           </div>
 
           {/* Category Top List */}
-          <div className="space-y-2.5 mt-3 pt-3 border-t border-gray-100">
+          <div className="space-y-2.5 mt-3 pt-3 border-t border-gray-100 dark:border-white/[0.07]">
             {categoryData.slice(0, 4).map((cat) => (
               <div key={cat.name} className="flex items-center justify-between text-xs">
                 <div className="flex items-center space-x-2">
                   <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: cat.color }} />
-                  <span className="text-gray-700 font-medium truncate max-w-[160px]">
+                  <span className="text-gray-700 dark:text-gray-300 font-medium truncate max-w-[160px]">
                     {cat.name}
                   </span>
                 </div>
-                <span className="font-semibold text-[#111827] tabular-nums">
+                <span className="font-semibold text-[#111827] dark:text-white tabular-nums">
                   ₹{cat.value.toLocaleString('en-IN')}
                 </span>
               </div>
@@ -235,7 +235,7 @@ export const InsightsView: React.FC = () => {
       {/* Daily Spending Trend Area */}
       {dailyTrendData.length > 0 && (
         <div className="py-5">
-          <h3 className="text-xs font-semibold text-gray-500 mb-3">
+          <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3">
             Daily spending
           </h3>
           <div className="h-40 w-full">
@@ -276,12 +276,12 @@ export const InsightsView: React.FC = () => {
 
       {/* Actionable Ways to Save */}
       <section className="py-5 space-y-2.5">
-        <h3 className="text-xs font-semibold text-gray-500">
+        <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400">
           Tips & observations
         </h3>
 
         {insights.length === 0 ? (
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-500 dark:text-gray-400">
             Add a few more transactions to see spending patterns here.
           </p>
         ) : (
@@ -289,17 +289,17 @@ export const InsightsView: React.FC = () => {
             {insights.map((tip) => (
               <div
                 key={tip.id}
-                className="p-3.5 bg-[#F3F4F6] rounded-2xl"
+                className="p-3.5 bg-[#F3F4F6] dark:bg-[#161B22] rounded-2xl"
               >
                 <div className="flex justify-between items-center gap-2 mb-1">
-                  <h4 className="text-xs font-semibold text-[#111827]">{tip.title}</h4>
+                  <h4 className="text-xs font-semibold text-[#111827] dark:text-white">{tip.title}</h4>
                   {tip.estimatedMonthlySavingsPaise && (
-                    <span className="text-[11px] font-semibold text-emerald-700 tabular-nums shrink-0">
+                    <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums shrink-0">
                       ~₹{Math.floor(tip.estimatedMonthlySavingsPaise / 100)}/mo
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-gray-600 leading-relaxed">{tip.description}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">{tip.description}</p>
               </div>
             ))}
           </div>
@@ -309,17 +309,17 @@ export const InsightsView: React.FC = () => {
       {/* Largest Outflows */}
       {largestExpenses.length > 0 && (
         <section className="py-5 space-y-2.5">
-          <h3 className="text-xs font-semibold text-gray-500">
+          <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400">
             Largest expenses
           </h3>
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-gray-100 dark:divide-white/[0.07]">
             {largestExpenses.map((tx) => (
               <div key={tx.id} className="py-2.5 flex items-center justify-between text-xs">
                 <div>
-                  <div className="font-semibold text-[#111827] truncate max-w-[180px] text-sm">{tx.merchant}</div>
-                  <div className="text-xs text-gray-500">{tx.date.slice(0, 10)}</div>
+                  <div className="font-semibold text-[#111827] dark:text-white truncate max-w-[180px] text-sm">{tx.merchant}</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">{tx.date.slice(0, 10)}</div>
                 </div>
-                <span className="font-semibold text-[#111827] tabular-nums text-sm">
+                <span className="font-semibold text-[#111827] dark:text-white tabular-nums text-sm">
                   {formatINR(tx.amountPaise)}
                 </span>
               </div>

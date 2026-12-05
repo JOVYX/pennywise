@@ -43,15 +43,15 @@ export const UpcomingBillsWidget: React.FC = () => {
   return (
     <section className="py-5 space-y-3">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-semibold text-gray-500">
+        <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400">
           Upcoming bills & dues
         </h3>
-        <span className="text-xs font-medium text-gray-400 tabular-nums">
+        <span className="text-xs font-medium text-gray-400 dark:text-gray-500 tabular-nums">
           {activeBills.length + activeDebts.length} due
         </span>
       </div>
 
-      <div className="divide-y divide-gray-100">
+      <div className="divide-y divide-gray-100 dark:divide-white/[0.07]">
         {/* Recurring Bills */}
         {activeBills.slice(0, 3).map((bill) => (
           <div
@@ -59,23 +59,23 @@ export const UpcomingBillsWidget: React.FC = () => {
             className="flex items-center justify-between py-3 first:pt-1 last:pb-1"
           >
             <div className="min-w-0 pr-3">
-              <div className="text-sm font-semibold text-[#111827] truncate">
+              <div className="text-sm font-semibold text-[#111827] dark:text-white truncate">
                 {bill.name}
               </div>
-              <div className="text-xs text-gray-500">
+              <div className="text-xs text-gray-500 dark:text-gray-400">
                 Due {bill.nextDueDate} (<span className="capitalize">{bill.frequency}</span>)
               </div>
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
-              <span className="text-sm font-semibold text-[#111827] tabular-nums">
+              <span className="text-sm font-semibold text-[#111827] dark:text-white tabular-nums">
                 {formatINR(bill.amountPaise, { showPaise: false })}
               </span>
               <button
                 type="button"
                 disabled={processingId === bill.id}
                 onClick={() => handlePayBill(bill.id)}
-                className="px-3 py-1 text-xs font-semibold rounded-full bg-[#F3F4F6] hover:bg-emerald-600 hover:text-white text-[#111827] transition-colors"
+                className="px-3 py-1 text-xs font-semibold rounded-full bg-[#F3F4F6] dark:bg-[#161B22] hover:bg-emerald-600 hover:text-white text-[#111827] dark:text-gray-200 transition-colors"
               >
                 Paid
               </button>
@@ -92,23 +92,23 @@ export const UpcomingBillsWidget: React.FC = () => {
               className="flex items-center justify-between py-3 first:pt-1 last:pb-1"
             >
               <div className="min-w-0 pr-3">
-                <div className="text-sm font-semibold text-[#111827] truncate">
+                <div className="text-sm font-semibold text-[#111827] dark:text-white truncate">
                   {debt.name}
                 </div>
-                <div className="text-xs text-gray-500 tabular-nums">
+                <div className="text-xs text-gray-500 dark:text-gray-400 tabular-nums">
                   Balance {formatINR(debt.currentBalancePaise, { showPaise: false })}
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5 shrink-0">
-                <span className="text-sm font-semibold text-[#111827] tabular-nums">
+                <span className="text-sm font-semibold text-[#111827] dark:text-white tabular-nums">
                   {formatINR(dueAmount, { showPaise: false })}
                 </span>
                 <button
                   type="button"
                   disabled={processingId === debt.id}
                   onClick={() => handlePayDebt(debt.id, dueAmount)}
-                  className="px-3 py-1 text-xs font-semibold rounded-full bg-[#F3F4F6] hover:bg-[#111827] hover:text-white text-[#111827] transition-colors"
+                  className="px-3 py-1 text-xs font-semibold rounded-full bg-[#F3F4F6] dark:bg-[#161B22] hover:bg-[#111827] dark:hover:bg-white hover:text-white dark:hover:text-[#0D1117] text-[#111827] dark:text-gray-200 transition-colors"
                 >
                   Settle
                 </button>

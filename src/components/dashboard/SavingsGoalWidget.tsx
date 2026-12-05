@@ -12,13 +12,13 @@ export const SavingsGoalWidget: React.FC = () => {
   return (
     <section className="py-5 space-y-3.5">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-semibold text-gray-500">
+        <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400">
           Savings goals
         </h3>
         <button
           type="button"
           onClick={() => setSelectedTab('budgets')}
-          className="text-xs font-semibold text-gray-500 hover:text-[#111827] flex items-center gap-0.5 transition-colors"
+          className="text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-[#111827] dark:hover:text-white flex items-center gap-0.5 transition-colors"
         >
           <span>See all</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -42,17 +42,17 @@ export const SavingsGoalWidget: React.FC = () => {
                   >
                     <CategoryIcon name={goal.icon} size={15} />
                   </div>
-                  <span className="text-sm font-semibold text-[#111827] truncate">
+                  <span className="text-sm font-semibold text-[#111827] dark:text-white truncate">
                     {goal.name}
                   </span>
                 </div>
-                <span className="text-xs font-semibold text-[#111827] tabular-nums shrink-0">
+                <span className="text-xs font-semibold text-[#111827] dark:text-white tabular-nums shrink-0">
                   {formatINR(goal.currentAmountPaise, { showPaise: false })}
-                  <span className="text-gray-400 font-normal"> / {formatINR(goal.targetAmountPaise, { showPaise: false })}</span>
+                  <span className="text-gray-400 dark:text-gray-500 font-normal"> / {formatINR(goal.targetAmountPaise, { showPaise: false })}</span>
                 </span>
               </div>
 
-              <div className="w-full h-1.5 bg-[#F3F4F6] rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-[#F3F4F6] dark:bg-[#161B22] rounded-full overflow-hidden">
                 <div
                   className="h-full bg-emerald-600 rounded-full transition-all duration-300"
                   style={{ width: `${pct}%` }}

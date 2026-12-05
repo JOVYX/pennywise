@@ -52,14 +52,14 @@ export const DailyAllowanceCard: React.FC = () => {
 
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="text-xs font-medium text-gray-500">
+          <div className="text-xs font-medium text-gray-500 dark:text-gray-400">
             Daily budget ({allowance.daysRemaining} days left)
           </div>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-2xl font-bold text-[#111827] tabular-nums tracking-tight">
+            <span className="text-2xl font-bold text-[#111827] dark:text-white tabular-nums tracking-tight">
               {formatINR(allowance.dailyLimitPaise, { showPaise: false })}
             </span>
-            <span className="text-xs text-gray-500">/ day</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">/ day</span>
           </div>
         </div>
 
@@ -69,31 +69,31 @@ export const DailyAllowanceCard: React.FC = () => {
             <svg width="96" height="28" viewBox="0 0 96 28" className="overflow-visible">
               <defs>
                 <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#059669" stopOpacity="0.18" />
-                  <stop offset="100%" stopColor="#059669" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#10b981" stopOpacity="0.22" />
+                  <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path d={sparkline.areaPath} fill="url(#sparkGrad)" />
               <path
                 d={sparkline.linePath}
                 fill="none"
-                stroke="#059669"
+                stroke="#10b981"
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="text-[11px] text-gray-400 mt-0.5">Last 7 days</span>
+            <span className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5">Last 7 days</span>
           </div>
         )}
       </div>
 
       {/* Pace Segmented Control */}
       <div className="flex items-center justify-between gap-3">
-        <span className="text-xs text-gray-500 truncate">
+        <span className="text-xs text-gray-500 dark:text-gray-400 truncate">
           {allowance.explanation}
         </span>
-        <div className="flex items-center bg-[#F3F4F6] p-0.5 rounded-full text-[11px] font-medium shrink-0">
+        <div className="flex items-center bg-[#F3F4F6] dark:bg-[#161B22] p-0.5 rounded-full text-[11px] font-medium shrink-0">
           {(['conservative', 'balanced', 'flexible'] as BudgetAllowanceStrategy[]).map((strat) => (
             <button
               key={strat}
@@ -101,8 +101,8 @@ export const DailyAllowanceCard: React.FC = () => {
               onClick={() => handleStrategyChange(strat)}
               className={`px-2.5 py-1 rounded-full transition-colors ${
                 settings.dailyAllowanceStrategy === strat
-                  ? 'bg-white text-[#111827] font-semibold shadow-xs'
-                  : 'text-gray-500 hover:text-[#111827]'
+                  ? 'bg-white dark:bg-[#21262D] text-[#111827] dark:text-white font-semibold shadow-xs'
+                  : 'text-gray-500 dark:text-gray-400 hover:text-[#111827] dark:hover:text-white'
               }`}
             >
               {strat === 'conservative' ? 'Safe' : strat === 'balanced' ? 'Balanced' : 'Flex'}

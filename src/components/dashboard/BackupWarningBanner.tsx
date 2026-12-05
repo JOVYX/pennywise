@@ -41,12 +41,12 @@ export const BackupWarningBanner: React.FC = () => {
   return (
     <div className="py-4 flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5 min-w-0">
-        <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
+        <ShieldAlert className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
         <div className="min-w-0">
-          <span className="text-xs font-semibold text-[#111827] block truncate">
+          <span className="text-xs font-semibold text-[#111827] dark:text-white block truncate">
             Back up your data
           </span>
-          <span className="text-xs text-gray-500 block truncate">
+          <span className="text-xs text-gray-500 dark:text-gray-400 block truncate">
             {backupText}
           </span>
         </div>
@@ -57,7 +57,7 @@ export const BackupWarningBanner: React.FC = () => {
           type="button"
           disabled={isExporting}
           onClick={handleExportBackup}
-          className="px-3 py-1.5 rounded-full bg-[#F3F4F6] hover:bg-gray-200 text-[#111827] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+          className="px-3 py-1.5 rounded-full bg-[#F3F4F6] dark:bg-[#161B22] hover:bg-gray-200 dark:hover:bg-[#21262D] text-[#111827] dark:text-gray-200 text-xs font-semibold flex items-center gap-1.5 transition-colors"
         >
           <Download className="w-3.5 h-3.5" />
           <span>{isExporting ? 'Saving...' : 'Export JSON Backup'}</span>
@@ -67,7 +67,7 @@ export const BackupWarningBanner: React.FC = () => {
           type="button"
           aria-label="Dismiss backup warning"
           onClick={() => setIsDismissed(true)}
-          className="text-gray-400 hover:text-gray-600 p-1 rounded-full transition-colors"
+          className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 p-1 rounded-full transition-colors"
         >
           <X className="w-4 h-4" />
         </button>

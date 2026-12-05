@@ -19,7 +19,7 @@ export const BottomNav: React.FC = () => {
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-xl border-t border-gray-100 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 select-none">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-[#0D1117]/90 backdrop-blur-xl border-t border-gray-100 dark:border-white/[0.07] px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 select-none transition-colors">
       <div className="max-w-md mx-auto grid grid-cols-5 items-center">
         {navItems.map((item) => {
           if (item.isSpecial) {
@@ -29,7 +29,7 @@ export const BottomNav: React.FC = () => {
                   id="btn-add-transaction"
                   type="button"
                   onClick={handleOpenAdd}
-                  className="w-11 h-9 rounded-full bg-[#111827] hover:bg-[#1F2937] text-white flex items-center justify-center transition-colors focus:outline-none"
+                  className="w-11 h-9 rounded-full bg-[#111827] dark:bg-white hover:bg-[#1F2937] dark:hover:bg-gray-200 text-white dark:text-[#0D1117] flex items-center justify-center transition-colors focus:outline-none"
                   aria-label="Add transaction"
                 >
                   <Plus className="w-5 h-5 stroke-[2.25]" />
@@ -50,12 +50,12 @@ export const BottomNav: React.FC = () => {
               onClick={() => setSelectedTab(item.id as any)}
               className={`flex flex-col items-center justify-center py-1 rounded-lg transition-colors ${
                 isActive
-                  ? 'text-[#111827]'
-                  : 'text-gray-400 hover:text-gray-600'
+                  ? 'text-[#111827] dark:text-white'
+                  : 'text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
               }`}
             >
-              <Icon className={`w-5 h-5 mb-0.5 ${isActive ? 'text-[#111827] stroke-[2.2]' : 'stroke-[1.7]'}`} />
-              <span className={`text-[10px] ${isActive ? 'text-[#111827] font-semibold' : 'text-gray-400 font-medium'}`}>
+              <Icon className={`w-5 h-5 mb-0.5 ${isActive ? 'text-[#111827] dark:text-white stroke-[2.2]' : 'stroke-[1.7]'}`} />
+              <span className={`text-[10px] ${isActive ? 'text-[#111827] dark:text-white font-semibold' : 'text-gray-400 dark:text-gray-500 font-medium'}`}>
                 {item.label}
               </span>
             </button>

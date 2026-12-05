@@ -79,7 +79,7 @@ export const db = new PennywiseDB();
 export const DEFAULT_SETTINGS: AppSettings = {
   currency: 'INR',
   currencySymbol: '₹',
-  theme: 'dark',
+  theme: 'light',
   firstDayOfWeek: 1, // Monday
   showPaise: false,
   dailyAllowanceStrategy: 'balanced',
