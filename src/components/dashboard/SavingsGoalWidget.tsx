@@ -33,8 +33,8 @@ export const SavingsGoalWidget: React.FC = () => {
           );
 
           return (
-            <div key={goal.id} className="p-3.5 space-y-2">
-              <div className="flex items-center justify-between">
+            <div key={goal.id} className="p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
                     className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
@@ -46,14 +46,15 @@ export const SavingsGoalWidget: React.FC = () => {
                     {goal.name}
                   </span>
                 </div>
-                <span className="text-xs font-medium text-slate-400 tabular-nums shrink-0">
-                  {formatINR(goal.currentAmountPaise, { showPaise: false })} / {formatINR(goal.targetAmountPaise, { showPaise: false })}
+                <span className="text-xs font-medium text-slate-300 tabular-nums shrink-0">
+                  {formatINR(goal.currentAmountPaise, { showPaise: false })}
+                  <span className="text-slate-500"> / {formatINR(goal.targetAmountPaise, { showPaise: false })}</span>
                 </span>
               </div>
 
               <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300"
                   style={{ width: `${pct}%` }}
                 />
               </div>
