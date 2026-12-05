@@ -47,22 +47,19 @@ export const DailyAllowanceCard: React.FC = () => {
   };
 
   return (
-    <section className="bg-white/[0.03] border border-white/[0.07] rounded-2xl p-4 space-y-3">
+    <section className="py-5 space-y-3">
       <span className="sr-only">Daily Spending Assistant</span>
 
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 mb-0.5">
-            <span className="text-xs font-medium text-slate-400">Daily budget</span>
-            <span className="text-[11px] font-medium text-amber-300/90 bg-amber-400/10 px-2 py-0.5 rounded-full tabular-nums">
-              {allowance.daysRemaining}d left
-            </span>
+          <div className="text-xs font-medium text-gray-500">
+            Daily budget ({allowance.daysRemaining} days left)
           </div>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-2xl font-bold text-white tabular-nums tracking-tight">
+            <span className="text-2xl font-bold text-[#111827] tabular-nums tracking-tight">
               {formatINR(allowance.dailyLimitPaise, { showPaise: false })}
             </span>
-            <span className="text-xs text-slate-400">/ day</span>
+            <span className="text-xs text-gray-500">/ day</span>
           </div>
         </div>
 
@@ -72,43 +69,43 @@ export const DailyAllowanceCard: React.FC = () => {
             <svg width="96" height="28" viewBox="0 0 96 28" className="overflow-visible">
               <defs>
                 <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.3" />
-                  <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#059669" stopOpacity="0.18" />
+                  <stop offset="100%" stopColor="#059669" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path d={sparkline.areaPath} fill="url(#sparkGrad)" />
               <path
                 d={sparkline.linePath}
                 fill="none"
-                stroke="#fbbf24"
-                strokeWidth="1.75"
+                stroke="#059669"
+                strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="text-[10px] text-slate-500 mt-0.5">7d spend</span>
+            <span className="text-[11px] text-gray-400 mt-0.5">Last 7 days</span>
           </div>
         )}
       </div>
 
       {/* Pace Segmented Control */}
-      <div className="flex items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
-        <span className="text-[11px] text-slate-400 truncate">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs text-gray-500 truncate">
           {allowance.explanation}
         </span>
-        <div className="flex items-center bg-black/30 p-0.5 rounded-lg border border-white/[0.07] text-[11px] font-medium shrink-0">
+        <div className="flex items-center bg-[#F3F4F6] p-0.5 rounded-full text-[11px] font-medium shrink-0">
           {(['conservative', 'balanced', 'flexible'] as BudgetAllowanceStrategy[]).map((strat) => (
             <button
               key={strat}
               type="button"
               onClick={() => handleStrategyChange(strat)}
-              className={`px-2 py-1 rounded-md transition-colors ${
+              className={`px-2.5 py-1 rounded-full transition-colors ${
                 settings.dailyAllowanceStrategy === strat
-                  ? 'bg-white/[0.14] text-white'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-[#111827] font-semibold shadow-xs'
+                  : 'text-gray-500 hover:text-[#111827]'
               }`}
             >
-              {strat === 'conservative' ? 'Safe' : strat === 'balanced' ? 'Bal' : 'Flex'}
+              {strat === 'conservative' ? 'Safe' : strat === 'balanced' ? 'Balanced' : 'Flex'}
             </button>
           ))}
         </div>

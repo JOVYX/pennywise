@@ -39,14 +39,14 @@ export const BackupWarningBanner: React.FC = () => {
   const backupText = lastBackup ? `Last backup was ${formatBackupAge(lastBackup)}.` : 'No backup has been created yet.';
 
   return (
-    <div className="px-3.5 py-2.5 rounded-2xl bg-amber-400/[0.06] border border-amber-400/15 flex items-center justify-between gap-2.5">
+    <div className="py-4 flex items-center justify-between gap-3">
       <div className="flex items-center gap-2.5 min-w-0">
-        <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+        <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
         <div className="min-w-0">
-          <span className="text-xs font-medium text-amber-200 block truncate">
+          <span className="text-xs font-semibold text-[#111827] block truncate">
             Back up your data
           </span>
-          <span className="text-[11px] text-slate-400 block truncate">
+          <span className="text-xs text-gray-500 block truncate">
             {backupText}
           </span>
         </div>
@@ -57,9 +57,9 @@ export const BackupWarningBanner: React.FC = () => {
           type="button"
           disabled={isExporting}
           onClick={handleExportBackup}
-          className="px-2.5 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 text-[11px] font-medium flex items-center gap-1 transition-colors"
+          className="px-3 py-1.5 rounded-full bg-[#F3F4F6] hover:bg-gray-200 text-[#111827] text-xs font-semibold flex items-center gap-1.5 transition-colors"
         >
-          <Download className="w-3 h-3" />
+          <Download className="w-3.5 h-3.5" />
           <span>{isExporting ? 'Saving...' : 'Export JSON Backup'}</span>
         </button>
 
@@ -67,9 +67,9 @@ export const BackupWarningBanner: React.FC = () => {
           type="button"
           aria-label="Dismiss backup warning"
           onClick={() => setIsDismissed(true)}
-          className="text-slate-500 hover:text-slate-300 p-1 rounded-lg transition-colors"
+          className="text-gray-400 hover:text-gray-600 p-1 rounded-full transition-colors"
         >
-          <X className="w-3.5 h-3.5" />
+          <X className="w-4 h-4" />
         </button>
       </div>
     </div>

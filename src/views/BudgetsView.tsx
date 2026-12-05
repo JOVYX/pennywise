@@ -231,9 +231,9 @@ export const BudgetsView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 px-4 pt-4 pb-6 max-w-md mx-auto">
+    <div className="space-y-5 px-5 py-4 max-w-md mx-auto">
       {/* Segmented Section Picker */}
-      <div className="grid grid-cols-4 gap-1 bg-white/[0.03] p-1 rounded-xl border border-white/[0.06]">
+      <div className="grid grid-cols-4 gap-1 bg-[#F3F4F6] p-1 rounded-2xl">
         {[
           { id: 'budget', label: 'Budget', icon: PieChart },
           { id: 'goals', label: 'Goals', icon: PiggyBank },
@@ -247,13 +247,13 @@ export const BudgetsView: React.FC = () => {
               key={sec.id}
               type="button"
               onClick={() => setActiveSection(sec.id as any)}
-              className={`flex flex-col items-center justify-center py-2 rounded-lg text-xs font-medium transition-colors ${
+              className={`flex flex-col items-center justify-center py-2 rounded-xl text-xs font-semibold transition-colors ${
                 isActive
-                  ? 'bg-white/[0.1] text-white'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-white text-[#111827] shadow-xs'
+                  : 'text-gray-500 hover:text-[#111827]'
               }`}
             >
-              <Icon className={`w-4 h-4 mb-1 ${isActive ? 'text-amber-400' : ''}`} />
+              <Icon className={`w-4 h-4 mb-1 ${isActive ? 'text-[#111827]' : ''}`} />
               <span className="text-[11px]">{sec.label}</span>
             </button>
           );
@@ -262,17 +262,17 @@ export const BudgetsView: React.FC = () => {
 
       {/* SECTION 1: BUDGET */}
       {activeSection === 'budget' && (
-        <div className="space-y-5">
+        <div className="divide-y divide-gray-100">
           {/* Planning Workflow Summary */}
-          <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4">
+          <div className="py-4">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-medium text-slate-400">
+              <h3 className="text-xs font-semibold text-gray-500">
                 Monthly spending allowance
               </h3>
               <button
                 type="button"
                 onClick={() => setIsEditBudgetOpen(true)}
-                className="text-xs font-medium text-amber-400 hover:text-amber-300 transition-colors"
+                className="text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
               >
                 Edit
               </button>
@@ -280,20 +280,20 @@ export const BudgetsView: React.FC = () => {
 
             <div className="flex items-baseline justify-between mb-1">
               <div>
-                <span className="text-2xl font-semibold text-white tabular-nums tracking-tight">
+                <span className="text-3xl font-bold text-[#111827] tabular-nums tracking-tight">
                   {formatINR(financialSummary.remainingMonthlyBudgetPaise)}
                 </span>
-                <span className="text-xs text-slate-400 ml-1.5 tabular-nums">
+                <span className="text-xs text-gray-500 ml-1.5 tabular-nums">
                   left of {formatINR(currentBudget?.overallLimitPaise || 0)}
                 </span>
               </div>
               <span
-                className={`text-xs font-medium px-2 py-0.5 rounded-md tabular-nums ${
+                className={`text-xs font-semibold px-2.5 py-0.5 rounded-full tabular-nums ${
                   financialSummary.budgetUtilizationPercentage > 85
-                    ? 'bg-rose-500/15 text-rose-400'
+                    ? 'bg-red-50 text-red-700'
                     : financialSummary.budgetUtilizationPercentage > 70
-                    ? 'bg-amber-500/15 text-amber-400'
-                    : 'bg-emerald-500/15 text-emerald-400'
+                    ? 'bg-amber-50 text-amber-700'
+                    : 'bg-emerald-50 text-emerald-700'
                 }`}
               >
                 {financialSummary.budgetUtilizationPercentage}%
@@ -303,10 +303,10 @@ export const BudgetsView: React.FC = () => {
             {/* Overspending Shortfall Warning */}
             {currentBudget?.overallLimitPaise &&
               currentBudget.overallLimitPaise > financialSummary.actualTotalBalancePaise && (
-                <div className="mt-3 p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-start gap-2.5 text-xs text-rose-300">
-                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+                <div className="mt-3 p-3 bg-red-50 rounded-xl flex items-start gap-2.5 text-xs text-red-700">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
                   <div>
-                    <strong className="block font-medium text-rose-200 mb-0.5">Budget exceeds balance</strong>
+                    <strong className="block font-semibold text-red-900 mb-0.5">Budget exceeds balance</strong>
                     Your planned budget ({formatINR(currentBudget.overallLimitPaise)}) is higher than your current cash ({formatINR(financialSummary.actualTotalBalancePaise)}) by {formatINR(currentBudget.overallLimitPaise - financialSummary.actualTotalBalancePaise)}.
                   </div>
                 </div>
@@ -314,33 +314,33 @@ export const BudgetsView: React.FC = () => {
           </div>
 
           {/* Category Budget Breakdown */}
-          <div className="space-y-2.5">
-            <h4 className="text-xs font-medium text-slate-400">
+          <div className="py-5 space-y-2.5">
+            <h4 className="text-xs font-semibold text-gray-500">
               Category limits
             </h4>
 
-            <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.06]">
+            <div className="divide-y divide-gray-100">
               {categories
                 .filter((c) => c.type === 'expense')
                 .map((cat) => {
                   const limit = currentBudget?.categoryLimits?.[cat.id] || cat.monthlyLimitPaise || 0;
                   return (
-                    <div key={cat.id} className="px-3.5 py-3 flex items-center justify-between">
+                    <div key={cat.id} className="py-3 flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         <div
-                          className="w-7 h-7 rounded-lg flex items-center justify-center"
-                          style={{ backgroundColor: `${cat.color}20`, color: cat.color }}
+                          className="w-8 h-8 rounded-full flex items-center justify-center"
+                          style={{ backgroundColor: `${cat.color}18`, color: cat.color }}
                         >
-                          <CategoryIcon name={cat.icon} size={14} />
+                          <CategoryIcon name={cat.icon} size={15} />
                         </div>
-                        <span className="text-sm font-medium text-slate-100">{cat.name}</span>
+                        <span className="text-sm font-semibold text-[#111827]">{cat.name}</span>
                       </div>
                       {limit > 0 ? (
-                        <span className="text-xs font-medium text-slate-300 tabular-nums">
+                        <span className="text-xs font-semibold text-[#111827] tabular-nums">
                           {formatINR(limit, { showPaise: false })}
                         </span>
                       ) : (
-                        <span className="text-xs text-slate-500">No limit</span>
+                        <span className="text-xs text-gray-400">No limit</span>
                       )}
                     </div>
                   );

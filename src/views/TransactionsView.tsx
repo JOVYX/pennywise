@@ -129,25 +129,25 @@ export const TransactionsView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-3 px-4 py-3 max-w-md mx-auto">
+    <div className="space-y-4 px-5 py-4 max-w-md mx-auto">
       {/* Search & Tool Bar */}
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-2.5" />
             <input
               id="input-search-transactions"
               type="text"
               placeholder="Search merchant, notes, category..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#111827] border border-[#1f293d] rounded-lg pl-10 pr-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/50 transition-all"
+              className="w-full bg-[#F3F4F6] rounded-full pl-10 pr-4 py-2 text-xs text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-200 transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-2.5 text-slate-400 hover:text-white"
+                className="absolute right-3 top-2 text-gray-400 hover:text-[#111827]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -159,9 +159,9 @@ export const TransactionsView: React.FC = () => {
             title="Import Bank Statement (CSV / Excel)"
             aria-label="Import Bank Statement"
             id="btn-import-statement"
-            className="p-2.5 rounded-lg bg-[#111827] border border-[#1f293d] text-slate-300 hover:text-white hover:bg-[#161e2e] active:scale-95 transition-all shrink-0 flex items-center justify-center"
+            className="p-2 rounded-full bg-[#F3F4F6] text-gray-600 hover:text-[#111827] hover:bg-gray-200 transition-colors shrink-0 flex items-center justify-center"
           >
-            <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+            <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
           </button>
           <button
             type="button"
@@ -169,9 +169,9 @@ export const TransactionsView: React.FC = () => {
             aria-label="Split a bill with friends"
             onClick={() => setIsSplitBillOpen(true)}
             title="Split Bill with Friends"
-            className="p-2.5 rounded-lg bg-[#111827] border border-[#1f293d] text-slate-300 hover:text-white hover:bg-[#161e2e] active:scale-95 transition-all shrink-0 flex items-center justify-center"
+            className="p-2 rounded-full bg-[#F3F4F6] text-gray-600 hover:text-[#111827] hover:bg-gray-200 transition-colors shrink-0 flex items-center justify-center"
           >
-            <Users className="w-4 h-4 text-amber-400" />
+            <Users className="w-4 h-4 text-[#111827]" />
           </button>
         </div>
 
@@ -182,10 +182,10 @@ export const TransactionsView: React.FC = () => {
               key={t}
               type="button"
               onClick={() => setSelectedType(t)}
-              className={`px-3 py-1 rounded text-xs font-semibold capitalize shrink-0 border transition-all ${
+              className={`px-3 py-1 rounded-full text-xs font-semibold capitalize shrink-0 transition-colors ${
                 selectedType === t
-                  ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-sm'
-                  : 'bg-[#111827] border-[#1f293d] text-slate-400 hover:text-white'
+                  ? 'bg-[#111827] text-white'
+                  : 'bg-[#F3F4F6] text-gray-600 hover:text-[#111827]'
               }`}
             >
               {t}
@@ -196,11 +196,11 @@ export const TransactionsView: React.FC = () => {
           <select
             value={selectedAccount}
             onChange={(e) => setSelectedAccount(e.target.value)}
-            className="bg-[#111827] border border-[#1f293d] text-slate-300 text-xs rounded px-2.5 py-1 focus:outline-none shrink-0"
+            className="bg-[#F3F4F6] text-gray-700 text-xs font-medium rounded-full px-3 py-1 focus:outline-none shrink-0"
           >
-            <option value="all" className="bg-[#111827] text-white">All Accounts</option>
+            <option value="all">All Accounts</option>
             {accounts.map((a) => (
-              <option key={a.id} value={a.id} className="bg-[#111827] text-white">
+              <option key={a.id} value={a.id}>
                 {a.name}
               </option>
             ))}
@@ -210,11 +210,11 @@ export const TransactionsView: React.FC = () => {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="bg-[#111827] border border-[#1f293d] text-slate-300 text-xs rounded px-2.5 py-1 focus:outline-none shrink-0"
+            className="bg-[#F3F4F6] text-gray-700 text-xs font-medium rounded-full px-3 py-1 focus:outline-none shrink-0"
           >
-            <option value="all" className="bg-[#111827] text-white">All Categories</option>
+            <option value="all">All Categories</option>
             {categories.map((c) => (
-              <option key={c.id} value={c.id} className="bg-[#111827] text-white">
+              <option key={c.id} value={c.id}>
                 {c.name}
               </option>
             ))}
@@ -224,21 +224,21 @@ export const TransactionsView: React.FC = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
-            className="bg-[#111827] border border-[#1f293d] text-slate-300 text-xs rounded px-2.5 py-1 focus:outline-none shrink-0"
+            className="bg-[#F3F4F6] text-gray-700 text-xs font-medium rounded-full px-3 py-1 focus:outline-none shrink-0"
           >
-            <option value="date-desc" className="bg-[#111827] text-white">Newest First</option>
-            <option value="date-asc" className="bg-[#111827] text-white">Oldest First</option>
-            <option value="amount-desc" className="bg-[#111827] text-white">Amount: High to Low</option>
-            <option value="amount-asc" className="bg-[#111827] text-white">Amount: Low to High</option>
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="amount-desc">Amount: High to Low</option>
+            <option value="amount-asc">Amount: Low to High</option>
           </select>
         </div>
       </div>
 
       {/* Transaction Day Groupings */}
       {filtered.length === 0 ? (
-        <div className="py-10 px-4 text-center bg-white/[0.025] border border-white/[0.06] rounded-2xl mt-4">
-          <h3 className="text-sm font-medium text-slate-200 mb-1">No matching transactions</h3>
-          <p className="text-xs text-slate-400 mb-4 max-w-xs mx-auto">
+        <div className="py-10 px-4 text-center bg-[#F3F4F6] rounded-2xl mt-4">
+          <h3 className="text-sm font-semibold text-[#111827] mb-1">No matching transactions</h3>
+          <p className="text-xs text-gray-500 mb-4 max-w-xs mx-auto">
             Try clearing your search or filters, or add a new transaction.
           </p>
           <button
@@ -247,7 +247,7 @@ export const TransactionsView: React.FC = () => {
               setEditingTx(null);
               setIsAddTxOpen(true);
             }}
-            className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition-colors"
+            className="px-4 py-2 rounded-full bg-[#111827] hover:bg-[#1F2937] text-white font-semibold text-xs transition-colors"
           >
             Add transaction
           </button>
@@ -265,17 +265,17 @@ export const TransactionsView: React.FC = () => {
             return (
               <div key={dateKey}>
                 {/* Day Header with Daily Total */}
-                <div className="flex items-center justify-between pb-2 border-b border-white/[0.06] text-xs">
-                  <span className="font-medium text-slate-400">{formattedDateHeader}</span>
+                <div className="flex items-center justify-between pb-2 border-b border-gray-100 text-xs">
+                  <span className="font-semibold text-gray-500">{formattedDateHeader}</span>
                   {dailyExpensePaise > 0 && (
-                    <span className="text-xs text-slate-400 tabular-nums">
+                    <span className="text-xs text-gray-400 tabular-nums">
                       -{formatINR(dailyExpensePaise)}
                     </span>
                   )}
                 </div>
 
                 {/* Items in day */}
-                <div className="divide-y divide-white/[0.06]">
+                <div className="divide-y divide-gray-100">
                   {items.map((tx) => {
                     const cat = categoryMap.get(tx.categoryId);
                     const isExpense = tx.type === 'expense';
@@ -286,38 +286,38 @@ export const TransactionsView: React.FC = () => {
                         key={tx.id}
                         type="button"
                         onClick={() => setActiveTxDetail(tx)}
-                        className="w-full py-3 flex items-center justify-between text-left hover:bg-white/[0.02] px-1 -mx-1 rounded-lg transition-colors"
+                        className="w-full py-3 flex items-center justify-between text-left hover:bg-gray-50 px-1.5 -mx-1.5 rounded-xl transition-colors"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <div
-                            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                            className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
                             style={{
-                              backgroundColor: cat ? `${cat.color}18` : 'rgba(255,255,255,0.05)',
-                              color: cat?.color || '#94a3b8'
+                              backgroundColor: cat ? `${cat.color}18` : '#F3F4F6',
+                              color: cat?.color || '#4B5563'
                             }}
                           >
                             <CategoryIcon name={cat?.icon || 'Receipt'} size={16} />
                           </div>
 
                           <div className="min-w-0">
-                            <div className="text-sm font-medium text-slate-100 truncate">
+                            <div className="text-sm font-semibold text-[#111827] truncate">
                               {tx.merchant || cat?.name || 'Transaction'}
                             </div>
-                            <div className="text-xs text-slate-400 flex items-center gap-1.5">
+                            <div className="text-xs text-gray-500 flex items-center gap-1.5">
                               <span className="truncate max-w-[110px]">{accountMap.get(tx.accountId) || 'Account'}</span>
-                              <span className="text-slate-600">·</span>
+                              <span className="text-gray-300">·</span>
                               <span className="uppercase text-[11px]">{tx.paymentMethod}</span>
                             </div>
                           </div>
                         </div>
 
                         <div
-                          className={`text-sm font-medium tabular-nums shrink-0 pl-3 ${
+                          className={`text-sm font-semibold tabular-nums shrink-0 pl-3 ${
                             isIncome
-                              ? 'text-emerald-400'
+                              ? 'text-emerald-700'
                               : isExpense
-                              ? 'text-slate-100'
-                              : 'text-slate-400'
+                              ? 'text-[#111827]'
+                              : 'text-gray-500'
                           }`}
                         >
                           {isIncome ? '+' : isExpense ? '-' : ''}

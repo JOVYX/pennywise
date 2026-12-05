@@ -10,22 +10,22 @@ export const SavingsGoalWidget: React.FC = () => {
   if (savingsGoals.length === 0) return null;
 
   return (
-    <section className="space-y-2.5">
+    <section className="py-5 space-y-3.5">
       <div className="flex items-center justify-between">
-        <h3 className="text-xs font-medium text-slate-400">
+        <h3 className="text-xs font-semibold text-gray-500">
           Savings goals
         </h3>
         <button
           type="button"
           onClick={() => setSelectedTab('budgets')}
-          className="text-xs font-medium text-slate-400 hover:text-white flex items-center gap-0.5 transition-colors"
+          className="text-xs font-semibold text-gray-500 hover:text-[#111827] flex items-center gap-0.5 transition-colors"
         >
           <span>See all</span>
           <ChevronRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.06]">
+      <div className="space-y-4">
         {savingsGoals.slice(0, 2).map((goal) => {
           const pct = Math.min(
             100,
@@ -33,28 +33,28 @@ export const SavingsGoalWidget: React.FC = () => {
           );
 
           return (
-            <div key={goal.id} className="p-3.5 space-y-2.5">
+            <div key={goal.id} className="space-y-2">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
-                    className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: `${goal.color}20`, color: goal.color }}
+                    className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                    style={{ backgroundColor: `${goal.color}18`, color: goal.color }}
                   >
-                    <CategoryIcon name={goal.icon} size={14} />
+                    <CategoryIcon name={goal.icon} size={15} />
                   </div>
-                  <span className="text-sm font-medium text-slate-100 truncate">
+                  <span className="text-sm font-semibold text-[#111827] truncate">
                     {goal.name}
                   </span>
                 </div>
-                <span className="text-xs font-medium text-slate-300 tabular-nums shrink-0">
+                <span className="text-xs font-semibold text-[#111827] tabular-nums shrink-0">
                   {formatINR(goal.currentAmountPaise, { showPaise: false })}
-                  <span className="text-slate-500"> / {formatINR(goal.targetAmountPaise, { showPaise: false })}</span>
+                  <span className="text-gray-400 font-normal"> / {formatINR(goal.targetAmountPaise, { showPaise: false })}</span>
                 </span>
               </div>
 
-              <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-[#F3F4F6] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300"
+                  className="h-full bg-emerald-600 rounded-full transition-all duration-300"
                   style={{ width: `${pct}%` }}
                 />
               </div>

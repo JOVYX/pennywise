@@ -18,20 +18,20 @@ const AppContent: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center text-center p-4">
-        <div className="w-12 h-12 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-center text-emerald-400 font-bold text-xl mb-3">
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center text-center p-4">
+        <div className="w-11 h-11 rounded-2xl bg-[#111827] flex items-center justify-center text-white font-bold text-lg mb-3">
           ₹
         </div>
-        <h2 className="text-sm font-semibold text-white tracking-tight">Pennywise</h2>
-        <p className="text-xs text-zinc-500 mt-1">Securing local vault...</p>
+        <h2 className="text-sm font-semibold text-[#111827]">Pennywise</h2>
+        <p className="text-xs text-gray-500 mt-1">Loading your data...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#080b11] text-slate-100 flex flex-col selection:bg-amber-500/20 selection:text-amber-300">
+    <div className="min-h-screen bg-[#F8FAFC] text-[#111827] flex flex-col selection:bg-emerald-500/15 selection:text-emerald-900">
       {/* Mobile-first Viewport Shell */}
-      <div className="w-full max-w-md mx-auto min-h-screen flex flex-col bg-[#0b0f17] relative sm:border-x sm:border-white/[0.06] pb-[5rem]">
+      <div className="w-full max-w-md mx-auto min-h-screen flex flex-col bg-white relative sm:border-x sm:border-gray-200/80 pb-[5rem]">
         {/* Sticky Header with month switcher */}
         <Header />
 
