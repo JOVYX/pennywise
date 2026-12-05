@@ -144,7 +144,7 @@ describe('Phase 2 — iOS Data Safety & Persistence', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByText(/Backup Recommended/i)).toBeInTheDocument();
+        expect(screen.getByText(/Back up your data/i)).toBeInTheDocument();
       });
 
       expect(screen.getByText(/Export JSON Backup/i)).toBeInTheDocument();
@@ -158,7 +158,7 @@ describe('Phase 2 — iOS Data Safety & Persistence', () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByText(/Backup Recommended/i)).toBeInTheDocument();
+        expect(screen.getByText(/Back up your data/i)).toBeInTheDocument();
       });
 
       const dismissBtn = screen.getByRole('button', { name: /dismiss backup warning/i });
