@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, ReceiptText, PieChart, TrendingUp, Settings2, Plus } from 'lucide-react';
+import { Home, ReceiptText, PieChart, TrendingUp, Plus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export const BottomNav: React.FC = () => {
@@ -12,29 +12,28 @@ export const BottomNav: React.FC = () => {
 
   const navItems = [
     { id: 'home', label: 'Home', ariaLabel: 'Home', icon: Home },
-    { id: 'transactions', label: 'Transactions', ariaLabel: 'Transactions', icon: ReceiptText },
+    { id: 'transactions', label: 'Activity', ariaLabel: 'Transactions', icon: ReceiptText },
     { id: 'add', label: 'Add', isSpecial: true },
     { id: 'budgets', label: 'Budgets', ariaLabel: 'Budgets', icon: PieChart },
     { id: 'insights', label: 'Insights', ariaLabel: 'Insights', icon: TrendingUp },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#0b0f17]/95 backdrop-blur-md border-t border-[#1f293d] px-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-2 select-none">
-      <div className="max-w-md mx-auto flex items-center justify-around relative">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#0b0f17]/85 backdrop-blur-xl border-t border-white/[0.06] px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 select-none">
+      <div className="max-w-md mx-auto grid grid-cols-5 items-center">
         {navItems.map((item) => {
           if (item.isSpecial) {
             return (
-              <div key="add-button" className="relative -top-3.5 flex flex-col items-center">
+              <div key="add-button" className="flex justify-center">
                 <button
                   id="btn-add-transaction"
                   type="button"
                   onClick={handleOpenAdd}
-                  className="w-12 h-12 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-black flex items-center justify-center shadow-lg shadow-amber-400/20 active:scale-90 transition-all duration-100 focus:outline-none ring-4 ring-[#0b0f17] border border-amber-300"
+                  className="w-11 h-9 rounded-xl bg-amber-400 hover:bg-amber-300 active:bg-amber-500 text-slate-950 flex items-center justify-center transition-colors focus:outline-none"
                   aria-label="Add transaction"
                 >
-                  <Plus className="w-6 h-6 stroke-[2.8]" />
+                  <Plus className="w-5 h-5 stroke-[2.5]" />
                 </button>
-                <span className="mono text-[9px] font-bold text-amber-400 mt-0.5 tracking-wider">LOG</span>
               </div>
             );
           }
@@ -49,33 +48,19 @@ export const BottomNav: React.FC = () => {
               type="button"
               aria-label={item.ariaLabel}
               onClick={() => setSelectedTab(item.id as any)}
-              className={`flex flex-col items-center justify-center py-1 px-2 rounded-lg transition-all duration-100 active:scale-95 ${
+              className={`flex flex-col items-center justify-center py-1 rounded-lg transition-colors ${
                 isActive
-                  ? 'text-white font-semibold'
+                  ? 'text-slate-100'
                   : 'text-slate-500 hover:text-slate-300'
               }`}
             >
-              <Icon className={`w-5 h-5 mb-0.5 transition-transform ${isActive ? 'text-amber-400 stroke-[2.3]' : 'stroke-[1.6]'}`} />
-              <span className={`text-[10px] tracking-tight ${isActive ? 'text-slate-100 font-semibold' : 'text-slate-400'}`}>{item.label}</span>
+              <Icon className={`w-5 h-5 mb-0.5 ${isActive ? 'text-amber-400 stroke-[2.1]' : 'stroke-[1.6]'}`} />
+              <span className={`text-[10px] ${isActive ? 'text-slate-100 font-medium' : 'text-slate-500'}`}>
+                {item.label}
+              </span>
             </button>
           );
         })}
-
-        {/* Dedicated Settings Button */}
-        <button
-          id="nav-tab-settings"
-          type="button"
-          aria-label="Settings"
-          onClick={() => setSelectedTab('settings')}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-lg transition-all duration-100 active:scale-95 ${
-            selectedTab === 'settings'
-              ? 'text-white font-semibold'
-              : 'text-slate-500 hover:text-slate-300'
-          }`}
-        >
-          <Settings2 className={`w-5 h-5 mb-0.5 ${selectedTab === 'settings' ? 'text-amber-400 stroke-[2.3]' : 'stroke-[1.6]'}`} />
-          <span className={`text-[10px] tracking-tight ${selectedTab === 'settings' ? 'text-slate-100 font-semibold' : 'text-slate-400'}`}>Settings</span>
-        </button>
       </div>
     </nav>
   );

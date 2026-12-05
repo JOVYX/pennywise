@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import {
   X,
-  Users,
   Plus,
   Trash2,
   Share2,
@@ -173,37 +172,32 @@ export const BillSplitterModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="split-modal-title"
     >
-      <div className="w-full max-w-md max-h-[92vh] flex flex-col bg-[#111827] border-t sm:border border-[#1f293d] rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
+      <div className="w-full max-w-md max-h-[92vh] flex flex-col bg-[#0f141f] border-t sm:border border-white/[0.08] rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden">
         {/* Grab Handle for Mobile */}
-        <div className="w-9 h-1 rounded-full bg-slate-700 mx-auto mt-3 mb-1 sm:hidden" />
+        <div className="w-9 h-1 rounded-full bg-white/15 mx-auto mt-2.5 mb-1 sm:hidden" />
 
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#1f293d] bg-[#111827]/95 sticky top-0 z-10 backdrop-blur-md">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#161e2e] border border-[#1f293d] text-amber-400 flex items-center justify-center shrink-0">
-              <Users className="w-4 h-4" />
-            </div>
-            <div>
-              <h2 id="split-modal-title" className="text-sm font-semibold text-white tracking-tight">
-                Split with Friends
-              </h2>
-              <p className="text-[11px] text-slate-400">
-                Roommate & campus bill splitter with zero-loss paise conservation
-              </p>
-            </div>
+        <div className="flex items-center justify-between px-5 py-3 border-b border-white/[0.06]">
+          <div>
+            <h2 id="split-modal-title" className="text-sm font-semibold text-white">
+              Split with friends
+            </h2>
+            <p className="text-xs text-slate-400">
+              Divide a bill and share the summary
+            </p>
           </div>
           <button
             type="button"
             onClick={() => setIsSplitBillOpen(false)}
-            className="w-7 h-7 rounded-lg bg-[#161e2e] border border-[#1f293d] text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
             aria-label="Close"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 

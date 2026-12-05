@@ -231,9 +231,9 @@ export const BudgetsView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-4 px-4 py-3 max-w-md mx-auto">
+    <div className="space-y-5 px-4 pt-4 pb-6 max-w-md mx-auto">
       {/* Segmented Section Picker */}
-      <div className="grid grid-cols-4 gap-1 bg-[#111827] p-1 rounded-lg border border-[#1f293d]">
+      <div className="grid grid-cols-4 gap-1 bg-white/[0.03] p-1 rounded-xl border border-white/[0.06]">
         {[
           { id: 'budget', label: 'Budget', icon: PieChart },
           { id: 'goals', label: 'Goals', icon: PiggyBank },
@@ -247,14 +247,14 @@ export const BudgetsView: React.FC = () => {
               key={sec.id}
               type="button"
               onClick={() => setActiveSection(sec.id as any)}
-              className={`flex flex-col items-center justify-center py-2 rounded text-xs font-semibold transition-all ${
+              className={`flex flex-col items-center justify-center py-2 rounded-lg text-xs font-medium transition-colors ${
                 isActive
-                  ? 'bg-amber-500 text-slate-950 shadow-sm font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-[#161e2e]'
+                  ? 'bg-white/[0.1] text-white'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Icon className="w-4 h-4 mb-1" />
-              <span className="mono text-[10px] tracking-tight uppercase">{sec.label}</span>
+              <Icon className={`w-4 h-4 mb-1 ${isActive ? 'text-amber-400' : ''}`} />
+              <span className="text-[11px]">{sec.label}</span>
             </button>
           );
         })}
@@ -262,38 +262,38 @@ export const BudgetsView: React.FC = () => {
 
       {/* SECTION 1: BUDGET */}
       {activeSection === 'budget' && (
-        <div className="space-y-4 animate-in fade-in duration-150">
+        <div className="space-y-5">
           {/* Planning Workflow Summary */}
-          <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm">
-            <div className="flex items-center justify-between mb-3.5">
-              <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                MONTHLY SPENDING ALLOWANCE
+          <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-xs font-medium text-slate-400">
+                Monthly spending allowance
               </h3>
               <button
                 type="button"
                 onClick={() => setIsEditBudgetOpen(true)}
-                className="mono text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors"
+                className="text-xs font-medium text-amber-400 hover:text-amber-300 transition-colors"
               >
-                [CONFIGURE]
+                Edit
               </button>
             </div>
 
-            <div className="flex items-baseline justify-between mb-2">
+            <div className="flex items-baseline justify-between mb-1">
               <div>
-                <span className="mono text-2xl sm:text-3xl font-extrabold text-white tabular-nums tracking-tight">
+                <span className="text-2xl font-semibold text-white tabular-nums tracking-tight">
                   {formatINR(financialSummary.remainingMonthlyBudgetPaise)}
                 </span>
-                <span className="mono text-xs font-normal text-slate-400 ml-1.5">
+                <span className="text-xs text-slate-400 ml-1.5 tabular-nums">
                   left of {formatINR(currentBudget?.overallLimitPaise || 0)}
                 </span>
               </div>
               <span
-                className={`mono text-[11px] font-bold px-2 py-0.5 rounded ${
+                className={`text-xs font-medium px-2 py-0.5 rounded-md tabular-nums ${
                   financialSummary.budgetUtilizationPercentage > 85
-                    ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                    ? 'bg-rose-500/15 text-rose-400'
                     : financialSummary.budgetUtilizationPercentage > 70
-                    ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                    : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                    ? 'bg-amber-500/15 text-amber-400'
+                    : 'bg-emerald-500/15 text-emerald-400'
                 }`}
               >
                 {financialSummary.budgetUtilizationPercentage}%
@@ -303,47 +303,45 @@ export const BudgetsView: React.FC = () => {
             {/* Overspending Shortfall Warning */}
             {currentBudget?.overallLimitPaise &&
               currentBudget.overallLimitPaise > financialSummary.actualTotalBalancePaise && (
-                <div className="mt-3 p-3 bg-rose-500/10 border border-rose-500/30 rounded-lg flex items-start gap-2.5 text-xs text-rose-300">
+                <div className="mt-3 p-3 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-start gap-2.5 text-xs text-rose-300">
                   <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
                   <div>
-                    <strong className="mono block font-bold uppercase tracking-wider mb-0.5">BUDGET SHORTFALL ALERT</strong>
-                    Your planned budget ({formatINR(currentBudget.overallLimitPaise)}) exceeds confirmed cash assets ({formatINR(financialSummary.actualTotalBalancePaise)}) by {formatINR(currentBudget.overallLimitPaise - financialSummary.actualTotalBalancePaise)}.
+                    <strong className="block font-medium text-rose-200 mb-0.5">Budget exceeds balance</strong>
+                    Your planned budget ({formatINR(currentBudget.overallLimitPaise)}) is higher than your current cash ({formatINR(financialSummary.actualTotalBalancePaise)}) by {formatINR(currentBudget.overallLimitPaise - financialSummary.actualTotalBalancePaise)}.
                   </div>
                 </div>
               )}
           </div>
 
           {/* Category Budget Breakdown */}
-          <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm space-y-3">
-            <h4 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              CATEGORY CEILINGS & TRACKING
+          <div className="space-y-2.5">
+            <h4 className="text-xs font-medium text-slate-400">
+              Category limits
             </h4>
 
-            <div className="space-y-2">
+            <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.06]">
               {categories
                 .filter((c) => c.type === 'expense')
                 .map((cat) => {
                   const limit = currentBudget?.categoryLimits?.[cat.id] || cat.monthlyLimitPaise || 0;
                   return (
-                    <div key={cat.id} className="p-3 bg-[#161e2e] border border-[#28354b] rounded-lg">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2.5">
-                          <div
-                            className="w-7 h-7 rounded flex items-center justify-center text-white"
-                            style={{ backgroundColor: `${cat.color}25`, color: cat.color }}
-                          >
-                            <CategoryIcon name={cat.icon} size={14} />
-                          </div>
-                          <span className="text-[13px] font-semibold text-white tracking-tight">{cat.name}</span>
+                    <div key={cat.id} className="px-3.5 py-3 flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <div
+                          className="w-7 h-7 rounded-lg flex items-center justify-center"
+                          style={{ backgroundColor: `${cat.color}20`, color: cat.color }}
+                        >
+                          <CategoryIcon name={cat.icon} size={14} />
                         </div>
-                        {limit > 0 ? (
-                          <span className="mono text-xs font-bold text-slate-300 tabular-nums">
-                            Cap: {formatINR(limit)}
-                          </span>
-                        ) : (
-                          <span className="mono text-[11px] text-slate-500">No cap</span>
-                        )}
+                        <span className="text-sm font-medium text-slate-100">{cat.name}</span>
                       </div>
+                      {limit > 0 ? (
+                        <span className="text-xs font-medium text-slate-300 tabular-nums">
+                          {formatINR(limit, { showPaise: false })}
+                        </span>
+                      ) : (
+                        <span className="text-xs text-slate-500">No limit</span>
+                      )}
                     </div>
                   );
                 })}

@@ -12,7 +12,6 @@ import {
   AreaChart,
   Area
 } from 'recharts';
-import { Lightbulb, BarChart3, PieChart as PieIcon, Activity } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { formatINR } from '../utils/formatters';
 import { generateActionableInsights } from '../utils/finance';
@@ -111,22 +110,22 @@ export const InsightsView: React.FC = () => {
   }, [transactions, categories, currentMonth, financialSummary, debts, recurringRules]);
 
   return (
-    <div className="space-y-4 px-4 py-3 max-w-md mx-auto">
+    <div className="space-y-5 px-4 pt-4 pb-6 max-w-md mx-auto">
       {/* Range Filter Segmented Control */}
-      <div className="flex justify-between items-center bg-[#111827] p-1 rounded-lg border border-[#1f293d] text-xs font-semibold">
+      <div className="flex items-center bg-white/[0.03] p-1 rounded-xl border border-white/[0.06] text-xs font-medium">
         {[
           { id: 'this-month', label: 'This Month' },
           { id: 'last-3-months', label: '3 Months' },
-          { id: 'all', label: 'All History' }
+          { id: 'all', label: 'All Time' }
         ].map((r) => (
           <button
             key={r.id}
             type="button"
             onClick={() => setTimeRange(r.id as any)}
-            className={`flex-1 py-1.5 rounded transition-all mono text-[11px] ${
+            className={`flex-1 py-1.5 rounded-lg transition-colors ${
               timeRange === r.id
-                ? 'bg-amber-500 text-slate-950 font-bold shadow-sm'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-white/[0.1] text-white'
+                : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             {r.label}
@@ -135,16 +134,13 @@ export const InsightsView: React.FC = () => {
       </div>
 
       {/* Income vs Expense Bar Chart */}
-      <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm">
-        <div className="flex items-center justify-between mb-3.5">
-          <div className="flex items-center space-x-2">
-            <BarChart3 className="w-4 h-4 text-amber-400" />
-            <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              INCOME VS EXPENSES
-            </h3>
-          </div>
-          <span className="mono text-xs font-bold text-emerald-400 tabular-nums">
-            Net: {formatINR(
+      <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4">
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-xs font-medium text-slate-400">
+            Income vs expenses
+          </h3>
+          <span className="text-xs font-medium text-emerald-400 tabular-nums">
+            Net {formatINR(
               Math.max(
                 0,
                 financialSummary.totalIncomeReceivedThisMonthPaise -
@@ -178,13 +174,10 @@ export const InsightsView: React.FC = () => {
 
       {/* Category Breakdown Donut */}
       {categoryData.length > 0 && (
-        <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm">
-          <div className="flex items-center space-x-2 mb-3.5">
-            <PieIcon className="w-4 h-4 text-amber-400" />
-            <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              DISPATCH BY CATEGORY
-            </h3>
-          </div>
+        <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4">
+          <h3 className="text-xs font-medium text-slate-400 mb-3">
+            Spending by category
+          </h3>
 
           <div className="h-48 w-full flex items-center justify-center">
             <ResponsiveContainer width="100%" height="100%">
@@ -239,13 +232,10 @@ export const InsightsView: React.FC = () => {
 
       {/* Daily Spending Trend Area */}
       {dailyTrendData.length > 0 && (
-        <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm">
-          <div className="flex items-center space-x-2 mb-3.5">
-            <Activity className="w-4 h-4 text-amber-400" />
-            <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              DAILY EXPENDITURE VELOCITY
-            </h3>
-          </div>
+        <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4">
+          <h3 className="text-xs font-medium text-slate-400 mb-3">
+            Daily spending
+          </h3>
           <div className="h-40 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={dailyTrendData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
@@ -283,30 +273,27 @@ export const InsightsView: React.FC = () => {
       )}
 
       {/* Actionable Ways to Save */}
-      <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm space-y-3">
-        <div className="flex items-center space-x-2">
-          <Lightbulb className="w-4 h-4 text-amber-400" />
-          <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            DETERMINISTIC EFFICIENCY SIGNALS
-          </h3>
-        </div>
+      <section className="space-y-2.5">
+        <h3 className="text-xs font-medium text-slate-400">
+          Tips & observations
+        </h3>
 
         {insights.length === 0 ? (
-          <p className="text-xs text-slate-400">
-            Log daily transactions to generate local, zero-cloud spending efficiency rules.
+          <p className="text-xs text-slate-500">
+            Add a few more transactions to see spending patterns here.
           </p>
         ) : (
           <div className="space-y-2">
             {insights.map((tip) => (
               <div
                 key={tip.id}
-                className="p-3.5 bg-[#161e2e] border border-[#28354b] rounded-lg"
+                className="p-3.5 bg-white/[0.03] border border-white/[0.06] rounded-xl"
               >
-                <div className="flex justify-between items-center mb-1">
-                  <h4 className="text-[13px] font-bold text-white tracking-tight">{tip.title}</h4>
+                <div className="flex justify-between items-center gap-2 mb-1">
+                  <h4 className="text-xs font-medium text-slate-100">{tip.title}</h4>
                   {tip.estimatedMonthlySavingsPaise && (
-                    <span className="mono text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
-                      Save ~₹{Math.floor(tip.estimatedMonthlySavingsPaise / 100)}/mo
+                    <span className="text-[11px] font-medium text-emerald-400 tabular-nums shrink-0">
+                      ~₹{Math.floor(tip.estimatedMonthlySavingsPaise / 100)}/mo
                     </span>
                   )}
                 </div>
@@ -315,28 +302,28 @@ export const InsightsView: React.FC = () => {
             ))}
           </div>
         )}
-      </div>
+      </section>
 
       {/* Largest Outflows */}
       {largestExpenses.length > 0 && (
-        <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm">
-          <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-3.5">
-            LARGEST CAPITAL OUTFLOWS
+        <section className="space-y-2.5">
+          <h3 className="text-xs font-medium text-slate-400">
+            Largest expenses
           </h3>
-          <div className="divide-y divide-[#1f293d]">
+          <div className="divide-y divide-white/[0.06] border-t border-white/[0.06]">
             {largestExpenses.map((tx) => (
               <div key={tx.id} className="py-2.5 flex items-center justify-between text-xs">
                 <div>
-                  <div className="font-bold text-white truncate max-w-[170px] text-[13px] tracking-tight">{tx.merchant}</div>
-                  <div className="mono text-[11px] text-slate-500">{tx.date.slice(0, 10)}</div>
+                  <div className="font-medium text-slate-100 truncate max-w-[180px] text-sm">{tx.merchant}</div>
+                  <div className="text-xs text-slate-500">{tx.date.slice(0, 10)}</div>
                 </div>
-                <span className="mono font-bold text-rose-400 tabular-nums tracking-tight text-[13px]">
+                <span className="font-medium text-slate-100 tabular-nums text-sm">
                   {formatINR(tx.amountPaise)}
                 </span>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       )}
     </div>
   );

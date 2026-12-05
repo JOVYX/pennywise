@@ -238,24 +238,24 @@ export const SettingsView: React.FC = () => {
       )}
 
       {/* Preferences & Theme */}
-      <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm space-y-4">
-        <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-          PREFERENCES & DISPLAY
+      <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4 space-y-4">
+        <h3 className="text-xs font-medium text-slate-400">
+          Preferences & Display
         </h3>
 
         {/* Currency Precision: Show Paise */}
         <div className="flex items-center justify-between">
           <div>
-            <span className="text-[13px] font-bold text-white block tracking-tight">Exact Paise Precision</span>
-            <span className="mono text-[11px] text-slate-400">
-              Display ₹1,250.50 with paise decimal places
+            <span className="text-sm font-medium text-slate-100 block">Show paise</span>
+            <span className="text-xs text-slate-400">
+              Display decimals like ₹1,250.50
             </span>
           </div>
           <button
             type="button"
             onClick={() => updateSettings({ showPaise: !settings.showPaise })}
             className={`w-11 h-6 rounded-full transition-colors p-0.5 flex items-center ${
-              settings.showPaise ? 'bg-amber-500 justify-end' : 'bg-[#1f293d] justify-start'
+              settings.showPaise ? 'bg-amber-400 justify-end' : 'bg-white/[0.12] justify-start'
             }`}
           >
             <div className="w-5 h-5 rounded-full bg-slate-950 shadow" />
@@ -263,55 +263,55 @@ export const SettingsView: React.FC = () => {
         </div>
 
         {/* Next Expected Income Date */}
-        <div className="pt-2.5 border-t border-[#1f293d]">
-          <label className="mono text-[11px] font-bold text-slate-300 block mb-0.5 uppercase tracking-wider">
-            NEXT EXPECTED STIPEND / ALLOWANCE DATE
+        <div className="pt-3 border-t border-white/[0.06]">
+          <label className="text-xs font-medium text-slate-300 block mb-1">
+            Next expected income date
           </label>
-          <span className="text-[11px] text-slate-400 block mb-2">
-            Used by the daily spending algorithm to compute remaining days
+          <span className="text-xs text-slate-400 block mb-2">
+            Used to calculate your daily spending budget
           </span>
           <input
             type="date"
             value={settings.nextExpectedIncomeDate || ''}
             onChange={(e) => updateSettings({ nextExpectedIncomeDate: e.target.value })}
-            className="mono w-full bg-[#161e2e] border border-[#28354b] rounded px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400/50"
+            className="w-full bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400/50"
           />
         </div>
       </div>
 
       {/* Account Management */}
-      <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm space-y-3">
+      <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            TRACKED VAULT LEDGERS
+          <h3 className="text-xs font-medium text-slate-400">
+            Accounts
           </h3>
           <button
             type="button"
             onClick={() => setIsAddAccountOpen(true)}
-            className="mono text-xs font-semibold text-amber-400 flex items-center gap-1 hover:text-amber-300 transition-colors"
+            className="text-xs font-medium text-amber-400 flex items-center gap-1 hover:text-amber-300 transition-colors"
           >
             <Plus className="w-3.5 h-3.5" />
-            + ACCOUNT
+            Add account
           </button>
         </div>
 
-        <div className="space-y-2">
+        <div className="divide-y divide-white/[0.06]">
           {accounts.map((acc) => (
             <div
               key={acc.id}
-              className="p-3 bg-[#161e2e] border border-[#28354b] rounded-lg flex items-center justify-between"
+              className="py-2.5 flex items-center justify-between"
             >
-              <div className="flex items-center space-x-2.5">
+              <div className="flex items-center gap-2.5">
                 <div
-                  className="w-2.5 h-2.5 rounded-full"
+                  className="w-2 h-2 rounded-full"
                   style={{ backgroundColor: acc.color || '#3b82f6' }}
                 />
                 <div>
-                  <div className="text-[13px] font-bold text-white tracking-tight">{acc.name}</div>
-                  <span className="mono text-[11px] text-slate-400 capitalize">{acc.type}</span>
+                  <div className="text-sm font-medium text-slate-100">{acc.name}</div>
+                  <span className="text-xs text-slate-400 capitalize">{acc.type}</span>
                 </div>
               </div>
-              <span className="mono text-[13px] font-bold text-white tabular-nums tracking-tight">
+              <span className="text-sm font-medium text-white tabular-nums">
                 {formatINR(acc.openingBalancePaise)}
               </span>
             </div>
@@ -320,18 +320,14 @@ export const SettingsView: React.FC = () => {
       </div>
 
       {/* App Lock & Security */}
-      <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded bg-[#161e2e] border border-[#28354b] text-amber-400 flex items-center justify-center">
-              <Lock className="w-4 h-4" />
-            </div>
-            <div>
-              <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                APP LOCK & PRIVACY SCREEN
-              </h3>
-              <p className="text-[11px] text-slate-400">UI privacy screen (IndexedDB storage is unencrypted)</p>
-            </div>
+      <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4 space-y-3">
+        <div className="flex items-center gap-2.5">
+          <Lock className="w-4 h-4 text-amber-400 shrink-0" />
+          <div>
+            <h3 className="text-xs font-medium text-slate-300">
+              App Lock
+            </h3>
+            <p className="text-xs text-slate-500">Privacy screen for local data</p>
           </div>
         </div>
 

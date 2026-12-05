@@ -177,38 +177,36 @@ export const TransactionModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm">
       <div
-        className="w-full max-w-md bg-[#111827] border-t sm:border border-[#1f293d] rounded-t-2xl sm:rounded-xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden"
+        className="w-full max-w-md bg-[#0f141f] border-t sm:border border-white/[0.08] rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden"
         role="dialog"
         aria-modal="true"
       >
         {/* Grab Handle */}
-        <div className="w-10 h-1 rounded-full bg-slate-700 mx-auto mt-3 mb-1 sm:hidden" />
+        <div className="w-9 h-1 rounded-full bg-white/15 mx-auto mt-2.5 mb-1 sm:hidden" />
 
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 pt-3 pb-3 border-b border-[#1f293d]">
-          <div className="flex items-center space-x-2">
-            <h2 className="mono text-xs font-bold uppercase tracking-wider text-white">
-              {editingTx ? 'EDIT JOURNAL ENTRY' : 'LOG JOURNAL ENTRY'}
-            </h2>
-          </div>
+        <div className="flex items-center justify-between px-5 pt-2.5 pb-3 border-b border-white/[0.06]">
+          <h2 className="text-sm font-semibold text-white">
+            {editingTx ? 'Edit transaction' : 'New transaction'}
+          </h2>
           <button
             type="button"
             onClick={() => {
               setIsAddTxOpen(false);
               setEditingTx(null);
             }}
-            className="p-1 rounded text-slate-400 hover:text-white hover:bg-[#161e2e] transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Scrollable Form Body */}
-        <form onSubmit={handleSubmit} className="overflow-y-auto px-6 py-4 space-y-4 flex-1">
+        <form onSubmit={handleSubmit} className="overflow-y-auto px-5 py-4 space-y-4 flex-1">
           {errorMsg && (
-            <div className="p-3 text-xs font-semibold bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded">
+            <div className="p-3 text-xs font-medium bg-rose-500/10 border border-rose-500/20 text-rose-300 rounded-xl">
               {errorMsg}
             </div>
           )}
@@ -218,31 +216,31 @@ export const TransactionModal: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsSmsOpen(!isSmsOpen)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded bg-[#161e2e] border border-[#28354b] text-slate-200 hover:border-amber-400/40 transition-all text-xs font-semibold"
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-slate-200 hover:border-amber-400/40 transition-colors text-xs font-medium"
             >
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-400" />
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                 <span>Paste Bank / UPI SMS Alert</span>
               </div>
-              <span className="mono text-[10px] px-2 py-0.5 rounded bg-[#111827] text-amber-400 font-bold border border-[#1f293d]">
+              <span className="text-[11px] px-2 py-0.5 rounded-md bg-white/[0.06] text-amber-400 font-medium">
                 PARSE SMS
               </span>
             </button>
 
             {isSmsOpen && (
-              <div className="p-3.5 bg-[#0b0f17] rounded border border-[#1f293d] space-y-2.5 animate-in fade-in duration-150">
+              <div className="p-3.5 bg-[#0b0f17] rounded-xl border border-white/[0.07] space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="mono text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-xs font-medium text-slate-400 flex items-center gap-1.5">
                     <MessageSquareText className="w-3.5 h-3.5 text-slate-400" />
-                    PASTE RAW SMS TEXT
+                    SMS alert text
                   </span>
                   <button
                     type="button"
                     onClick={handlePasteClipboard}
-                    className="mono text-[10px] font-bold text-amber-400 hover:text-white flex items-center gap-1 transition-colors px-2.5 py-1 rounded bg-[#161e2e] border border-[#28354b]"
+                    className="text-xs font-medium text-amber-400 hover:text-amber-300 flex items-center gap-1 transition-colors"
                   >
                     <Clipboard className="w-3 h-3" />
-                    Paste Clipboard
+                    Paste
                   </button>
                 </div>
 

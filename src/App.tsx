@@ -30,8 +30,8 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#080b11] text-slate-100 flex flex-col selection:bg-amber-500/20 selection:text-amber-300">
-      {/* 390px Viewport Shell Container */}
-      <div className="w-full max-w-md mx-auto min-h-screen flex flex-col bg-[#0b0f17] relative border-x border-[#1f293d] pb-[5.5rem]">
+      {/* Mobile-first Viewport Shell */}
+      <div className="w-full max-w-md mx-auto min-h-screen flex flex-col bg-[#0b0f17] relative sm:border-x sm:border-white/[0.06] pb-[5rem]">
         {/* Sticky Header with month switcher */}
         <Header />
 

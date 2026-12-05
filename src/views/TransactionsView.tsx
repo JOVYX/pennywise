@@ -236,13 +236,10 @@ export const TransactionsView: React.FC = () => {
 
       {/* Transaction Day Groupings */}
       {filtered.length === 0 ? (
-        <div className="p-8 text-center bg-[#111827] border border-[#1f293d] rounded-xl mt-4">
-          <div className="w-12 h-12 rounded bg-[#161e2e] border border-[#28354b] text-slate-400 flex items-center justify-center mx-auto mb-2.5">
-            <Search className="w-5 h-5 text-amber-400" />
-          </div>
-          <h3 className="mono text-xs font-bold uppercase tracking-wider text-white mb-1">NO MATCHING ENTRIES</h3>
-          <p className="text-xs text-slate-400 mb-3 max-w-xs mx-auto">
-            Try adjusting search or filters, or record a new campus expense.
+        <div className="py-10 px-4 text-center bg-white/[0.025] border border-white/[0.06] rounded-2xl mt-4">
+          <h3 className="text-sm font-medium text-slate-200 mb-1">No matching transactions</h3>
+          <p className="text-xs text-slate-400 mb-4 max-w-xs mx-auto">
+            Try clearing your search or filters, or add a new transaction.
           </p>
           <button
             type="button"
@@ -250,13 +247,13 @@ export const TransactionsView: React.FC = () => {
               setEditingTx(null);
               setIsAddTxOpen(true);
             }}
-            className="px-4 py-2 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs active:scale-95 transition-all shadow-sm"
+            className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition-colors"
           >
-            + Record Transaction
+            Add transaction
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-5 pt-1">
           {groupedByDay.map(({ dateKey, items, dailyExpensePaise }) => {
             const dateObj = new Date(dateKey + 'T00:00:00');
             const formattedDateHeader = dateObj.toLocaleDateString('en-IN', {
@@ -266,75 +263,67 @@ export const TransactionsView: React.FC = () => {
             });
 
             return (
-              <div key={dateKey} className="bg-[#111827] border border-[#1f293d] rounded-xl p-4 shadow-sm">
+              <div key={dateKey}>
                 {/* Day Header with Daily Total */}
-                <div className="flex items-center justify-between pb-2 mb-1 border-b border-[#1f293d] text-xs">
-                  <span className="mono font-bold text-slate-300 uppercase">{formattedDateHeader}</span>
+                <div className="flex items-center justify-between pb-2 border-b border-white/[0.06] text-xs">
+                  <span className="font-medium text-slate-400">{formattedDateHeader}</span>
                   {dailyExpensePaise > 0 && (
-                    <span className="mono text-[11px] font-normal text-slate-400">
-                      Dispatched: <strong className="text-rose-400 font-bold tabular-nums">{formatINR(dailyExpensePaise)}</strong>
+                    <span className="text-xs text-slate-400 tabular-nums">
+                      -{formatINR(dailyExpensePaise)}
                     </span>
                   )}
                 </div>
 
                 {/* Items in day */}
-                <div className="divide-y divide-[#1a2333]">
+                <div className="divide-y divide-white/[0.06]">
                   {items.map((tx) => {
                     const cat = categoryMap.get(tx.categoryId);
                     const isExpense = tx.type === 'expense';
                     const isIncome = tx.type === 'income';
 
                     return (
-                      <div
+                      <button
                         key={tx.id}
+                        type="button"
                         onClick={() => setActiveTxDetail(tx)}
-                        className="py-2.5 flex items-center justify-between cursor-pointer hover:bg-[#161e2e]/80 px-2 -mx-2 rounded transition-colors"
+                        className="w-full py-3 flex items-center justify-between text-left hover:bg-white/[0.02] px-1 -mx-1 rounded-lg transition-colors"
                       >
-                        <div className="flex items-center space-x-3">
+                        <div className="flex items-center gap-3 min-w-0">
                           <div
-                            className="w-9 h-9 rounded flex items-center justify-center shrink-0 border border-[#28354b]"
+                            className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                             style={{
-                              backgroundColor: cat ? `${cat.color}20` : '#161e2e',
+                              backgroundColor: cat ? `${cat.color}18` : 'rgba(255,255,255,0.05)',
                               color: cat?.color || '#94a3b8'
                             }}
                           >
-                            <CategoryIcon name={cat?.icon || 'Receipt'} size={17} />
+                            <CategoryIcon name={cat?.icon || 'Receipt'} size={16} />
                           </div>
 
-                          <div>
-                            <div className="text-[13px] font-bold text-white truncate max-w-[170px] tracking-tight">
+                          <div className="min-w-0">
+                            <div className="text-sm font-medium text-slate-100 truncate">
                               {tx.merchant || cat?.name || 'Transaction'}
                             </div>
-                            <div className="mono text-[11px] text-slate-400 flex items-center gap-1.5">
-                              <span>{accountMap.get(tx.accountId) || 'Account'}</span>
-                              {tx.subCategory && (
-                                <>
-                                  <span className="text-slate-600">•</span>
-                                  <span className="truncate max-w-[80px] text-slate-400">{tx.subCategory}</span>
-                                </>
-                              )}
+                            <div className="text-xs text-slate-400 flex items-center gap-1.5">
+                              <span className="truncate max-w-[110px]">{accountMap.get(tx.accountId) || 'Account'}</span>
+                              <span className="text-slate-600">·</span>
+                              <span className="uppercase text-[11px]">{tx.paymentMethod}</span>
                             </div>
                           </div>
                         </div>
 
-                        <div className="text-right">
-                          <div
-                            className={`mono text-[13px] font-bold tabular-nums tracking-tight ${
-                              isIncome
-                                ? 'text-emerald-400'
-                                : isExpense
-                                ? 'text-rose-400'
-                                : 'text-slate-300'
-                            }`}
-                          >
-                            {isIncome ? '+' : isExpense ? '-' : ''}
-                            {formatINR(tx.amountPaise)}
-                          </div>
-                          <span className="mono text-[9px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded bg-[#161e2e] text-slate-400 border border-[#28354b]">
-                            {tx.paymentMethod}
-                          </span>
+                        <div
+                          className={`text-sm font-medium tabular-nums shrink-0 pl-3 ${
+                            isIncome
+                              ? 'text-emerald-400'
+                              : isExpense
+                              ? 'text-slate-100'
+                              : 'text-slate-400'
+                          }`}
+                        >
+                          {isIncome ? '+' : isExpense ? '-' : ''}
+                          {formatINR(tx.amountPaise)}
                         </div>
-                      </div>
+                      </button>
                     );
                   })}
                 </div>

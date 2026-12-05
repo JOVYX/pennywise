@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { CalendarClock, Check } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { formatINR } from '../../utils/formatters';
 
@@ -42,47 +41,43 @@ export const UpcomingBillsWidget: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-3.5">
-        <div className="flex items-center space-x-2">
-          <CalendarClock className="w-4 h-4 text-amber-400" />
-          <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            PENDING DUES & BILL TIMELINE
-          </h3>
-        </div>
-        <span className="mono text-[10px] font-semibold text-amber-400 tabular-nums px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">
-          {activeBills.length + activeDebts.length} PENDING
+    <section className="space-y-2.5">
+      <div className="flex items-center justify-between">
+        <h3 className="text-xs font-medium text-slate-400">
+          Upcoming bills & dues
+        </h3>
+        <span className="text-xs text-slate-500 tabular-nums">
+          {activeBills.length + activeDebts.length} due
         </span>
       </div>
 
-      <div className="space-y-2">
+      <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl divide-y divide-white/[0.06]">
         {/* Recurring Bills */}
         {activeBills.slice(0, 3).map((bill) => (
           <div
             key={bill.id}
-            className="flex items-center justify-between p-3 rounded-lg bg-[#161e2e] border border-[#28354b]"
+            className="flex items-center justify-between px-3.5 py-3"
           >
-            <div>
-              <div className="text-[13px] font-bold text-white truncate max-w-[160px] tracking-tight">
+            <div className="min-w-0 pr-3">
+              <div className="text-sm font-medium text-slate-100 truncate">
                 {bill.name}
               </div>
-              <div className="mono text-[11px] text-slate-400 font-normal">
-                Due {bill.nextDueDate} • <span className="capitalize">{bill.frequency}</span>
+              <div className="text-xs text-slate-400">
+                Due {bill.nextDueDate} · <span className="capitalize">{bill.frequency}</span>
               </div>
             </div>
 
-            <div className="flex items-center space-x-2.5">
-              <span className="mono text-[13px] font-bold text-white tabular-nums tracking-tight">
-                {formatINR(bill.amountPaise)}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <span className="text-sm font-medium text-white tabular-nums">
+                {formatINR(bill.amountPaise, { showPaise: false })}
               </span>
               <button
                 type="button"
                 disabled={processingId === bill.id}
                 onClick={() => handlePayBill(bill.id)}
-                className="px-2.5 py-1 text-[11px] font-semibold rounded bg-[#1f293d] hover:bg-emerald-500 hover:text-slate-950 border border-[#334155] text-slate-200 transition-all active:scale-95 flex items-center gap-1"
+                className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white/[0.06] hover:bg-emerald-500 hover:text-slate-950 text-slate-200 transition-colors"
               >
-                <Check className="w-3 h-3 stroke-[2.5]" />
-                <span>Paid</span>
+                Paid
               </button>
             </div>
           </div>
@@ -94,35 +89,34 @@ export const UpcomingBillsWidget: React.FC = () => {
           return (
             <div
               key={debt.id}
-              className="flex items-center justify-between p-3 rounded-lg bg-[#161e2e] border border-[#28354b]"
+              className="flex items-center justify-between px-3.5 py-3"
             >
-              <div>
-                <div className="text-[13px] font-bold text-white truncate max-w-[160px] tracking-tight">
+              <div className="min-w-0 pr-3">
+                <div className="text-sm font-medium text-slate-100 truncate">
                   {debt.name}
                 </div>
-                <div className="mono text-[11px] text-slate-400 font-normal">
-                  Bal: {formatINR(debt.currentBalancePaise)}
+                <div className="text-xs text-slate-400 tabular-nums">
+                  Balance {formatINR(debt.currentBalancePaise, { showPaise: false })}
                 </div>
               </div>
 
-              <div className="flex items-center space-x-2.5">
-                <span className="mono text-[13px] font-bold text-white tabular-nums tracking-tight">
-                  {formatINR(dueAmount)}
+              <div className="flex items-center gap-2.5 shrink-0">
+                <span className="text-sm font-medium text-white tabular-nums">
+                  {formatINR(dueAmount, { showPaise: false })}
                 </span>
                 <button
                   type="button"
                   disabled={processingId === debt.id}
                   onClick={() => handlePayDebt(debt.id, dueAmount)}
-                  className="px-2.5 py-1 text-[11px] font-semibold rounded bg-[#1f293d] hover:bg-amber-400 hover:text-slate-950 border border-[#334155] text-slate-200 transition-all active:scale-95 flex items-center gap-1"
+                  className="px-2.5 py-1 text-xs font-medium rounded-lg bg-white/[0.06] hover:bg-amber-400 hover:text-slate-950 text-slate-200 transition-colors"
                 >
-                  <Check className="w-3 h-3 stroke-[2.5]" />
-                  <span>Settle</span>
+                  Settle
                 </button>
               </div>
             </div>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 };

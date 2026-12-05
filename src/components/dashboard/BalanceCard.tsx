@@ -11,128 +11,102 @@ export const BalanceCard: React.FC = () => {
   const { balancesByAccount } = calculateAccountBalances(accounts, transactions);
 
   return (
-    <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm relative overflow-hidden">
-      <div className="relative z-10">
-        {/* Card Header & Status */}
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center space-x-2">
-            <span className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              AVAILABLE TO SPEND
-            </span>
-            {financialSummary.isOvercommitted ? (
-              <span className="mono text-[9px] font-semibold text-rose-400 bg-rose-500/10 border border-rose-500/20 px-1.5 py-0.5 rounded">
-                OVER-COMMITTED
-              </span>
-            ) : (
-              <span className="mono text-[9px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded">
-                CONFIRMED
-              </span>
-            )}
-          </div>
-          <button
-            type="button"
-            onClick={() => setShowBreakdown(!showBreakdown)}
-            className="flex items-center space-x-1 mono text-[11px] font-medium text-slate-300 hover:text-white bg-[#161e2e] border border-[#28354b] px-2.5 py-1 rounded transition-all active:scale-95"
-            aria-label="Toggle accounting details breakdown"
-          >
-            <span>Audit</span>
-            {showBreakdown ? <ChevronUp className="w-3.5 h-3.5 text-slate-400" /> : <ChevronDown className="w-3.5 h-3.5 text-slate-400" />}
-          </button>
-        </div>
+    <section className="pt-1 pb-2">
+      {/* Top Label & Breakdown Toggle */}
+      <div className="flex items-center justify-between mb-1.5">
+        <span className="text-xs font-medium text-slate-400">
+          Available to spend
+        </span>
+        <button
+          type="button"
+          onClick={() => setShowBreakdown(!showBreakdown)}
+          className="flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors"
+          aria-label="Toggle accounting details breakdown"
+        >
+          <span>Breakdown</span>
+          {showBreakdown ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+        </button>
+      </div>
 
-        {/* Main Available To Spend Figure */}
-        <div className="mb-3">
-          <div className="flex items-baseline space-x-1">
-            <span className="text-3xl font-bold text-white mono tabular-nums tracking-tight">
-              {formatINR(financialSummary.availableToSpendPaise, {
-                showPaise: settings.showPaise
-              })}
+      {/* Hero Balance Figure */}
+      <div className="mb-3">
+        <div className="text-4xl font-semibold text-white tabular-nums tracking-tight">
+          {formatINR(financialSummary.availableToSpendPaise, {
+            showPaise: settings.showPaise
+          })}
+        </div>
+        {financialSummary.isOvercommitted && (
+          <p className="text-xs text-rose-400 mt-1.5">
+            Committed goals and bills exceed current cash by {formatINR(financialSummary.overcommittedPaise)}.
+          </p>
+        )}
+      </div>
+
+      {/* Expandable Breakdown Drawer */}
+      {showBreakdown && (
+        <div className="mb-4 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-2 text-xs">
+          <div className="flex justify-between items-center text-slate-300">
+            <span className="flex items-center gap-1.5 text-slate-400">
+              <Wallet className="w-3.5 h-3.5" />
+              Total cash & bank
+            </span>
+            <span className="font-medium text-white tabular-nums">
+              {formatINR(financialSummary.actualTotalBalancePaise)}
             </span>
           </div>
-          {financialSummary.isOvercommitted ? (
-            <p className="text-xs text-rose-400 mt-1 font-medium">
-              Allocations exceed cash assets by {formatINR(financialSummary.overcommittedPaise)}. Savings goals or pending bills exceed current vault funds.
-            </p>
-          ) : (
-            <p className="text-xs text-slate-400 mt-1">
-              Zero-risk cash reserve ready for immediate daily expenditure
-            </p>
+
+          <div className="flex justify-between items-center text-slate-400">
+            <span>Set aside for goals</span>
+            <span className="text-amber-400 tabular-nums">
+              -{formatINR(financialSummary.totalAllocatedToSavingsPaise)}
+            </span>
+          </div>
+
+          <div className="flex justify-between items-center text-slate-400">
+            <span>Reserved for bills & dues</span>
+            <span className="text-rose-400 tabular-nums">
+              -{formatINR(financialSummary.reservedForBillsAndDebtPaise)}
+            </span>
+          </div>
+
+          {financialSummary.expectedFutureIncomeThisMonthPaise > 0 && (
+            <div className="flex justify-between items-center pt-2 border-t border-white/[0.06]">
+              <span className="flex items-center gap-1.5 text-slate-400">
+                <Clock className="w-3.5 h-3.5" />
+                Expected income
+              </span>
+              <span className="font-medium text-emerald-400 tabular-nums">
+                +{formatINR(financialSummary.expectedFutureIncomeThisMonthPaise)}
+              </span>
+            </div>
           )}
         </div>
+      )}
 
-        {/* Expandable Accounting Breakdown Drawer */}
-        {showBreakdown && (
-          <div className="mt-3 pt-3 border-t border-[#1f293d] space-y-2 text-xs animate-in slide-in-from-top-1 duration-150">
-            <div className="flex justify-between items-center text-slate-300 py-1">
-              <span className="flex items-center gap-1.5">
-                <Wallet className="w-3.5 h-3.5 text-slate-400" />
-                Gross Cash & Bank Assets:
+      {/* Accounts Strip */}
+      <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+        {accounts.map((acc) => {
+          const balanceInfo = balancesByAccount[acc.id];
+          const bal = balanceInfo ? balanceInfo.currentBalancePaise : acc.openingBalancePaise;
+          return (
+            <div
+              key={acc.id}
+              className="flex items-center gap-2 bg-white/[0.03] border border-white/[0.06] rounded-lg px-3 py-1.5 shrink-0"
+            >
+              <span
+                className="w-1.5 h-1.5 rounded-full shrink-0"
+                style={{ backgroundColor: acc.color || '#3b82f6' }}
+              />
+              <span className="text-xs text-slate-400 truncate max-w-[90px]">
+                {acc.name}
               </span>
-              <span className="mono font-semibold text-white tabular-nums">
-                {formatINR(financialSummary.actualTotalBalancePaise)}
-              </span>
-            </div>
-
-            <div className="flex justify-between items-center text-slate-400 py-1 border-t border-[#1a2333]">
-              <span className="pl-5">Savings Goals Ring-fenced:</span>
-              <span className="mono font-medium text-amber-400 tabular-nums">
-                -{formatINR(financialSummary.totalAllocatedToSavingsPaise)}
-              </span>
-            </div>
-
-            <div className="flex justify-between items-center text-slate-400 py-1 border-t border-[#1a2333]">
-              <span className="pl-5">Reserved Bills & Debt Due:</span>
-              <span className="mono font-medium text-rose-400 tabular-nums">
-                -{formatINR(financialSummary.reservedForBillsAndDebtPaise)}
+              <span className="text-xs font-medium text-slate-100 tabular-nums">
+                {formatINR(bal, { showPaise: false })}
               </span>
             </div>
-
-            {financialSummary.expectedFutureIncomeThisMonthPaise > 0 && (
-              <div className="flex justify-between items-center text-slate-300 pt-2 border-t border-[#1f293d]">
-                <span className="flex items-center gap-1.5 text-slate-400">
-                  <Clock className="w-3.5 h-3.5" />
-                  Expected Stipend / Income:
-                </span>
-                <span className="mono font-semibold text-emerald-400 tabular-nums">
-                  +{formatINR(financialSummary.expectedFutureIncomeThisMonthPaise)}
-                </span>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Tracked Accounts Grid */}
-        <div className="mt-4 pt-3 border-t border-[#1f293d]">
-          <span className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
-            TRACKED VAULT LEDGERS ({accounts.length})
-          </span>
-          <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-            {accounts.map((acc) => {
-              const balanceInfo = balancesByAccount[acc.id];
-              const bal = balanceInfo ? balanceInfo.currentBalancePaise : acc.openingBalancePaise;
-              return (
-                <div
-                  key={acc.id}
-                  className="bg-[#161e2e] border border-[#28354b] rounded-lg px-3 py-2 shrink-0 min-w-[130px]"
-                >
-                  <div className="flex items-center space-x-1.5 mb-1">
-                    <div
-                      className="w-2 h-2 rounded-full"
-                      style={{ backgroundColor: acc.color || '#3b82f6' }}
-                    />
-                    <span className="text-[11px] font-medium text-slate-300 truncate max-w-[100px]">
-                      {acc.name}
-                    </span>
-                  </div>
-                  <div className="mono text-xs font-bold text-white tabular-nums">
-                    {formatINR(bal, { showPaise: false })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
 };

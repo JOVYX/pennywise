@@ -33,19 +33,19 @@ export const ActionableInsightCard: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-4 shadow-sm flex items-start space-x-3.5">
-      <div className="p-2 rounded-lg bg-[#161e2e] border border-[#28354b] shrink-0 mt-0.5">
+    <div className="bg-white/[0.025] border border-white/[0.06] rounded-xl px-3.5 py-3 flex items-start gap-3">
+      <div className="shrink-0 mt-0.5">
         {getIcon(topInsight.type)}
       </div>
 
-      <div className="flex-1">
-        <div className="flex items-center justify-between mb-1">
-          <h4 className="text-xs font-bold text-white tracking-tight">
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center justify-between gap-2 mb-0.5">
+          <h4 className="text-xs font-medium text-slate-200 truncate">
             {topInsight.title}
           </h4>
           {topInsight.estimatedMonthlySavingsPaise && (
-            <span className="mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              Save ~₹{Math.floor(topInsight.estimatedMonthlySavingsPaise / 100)}/mo
+            <span className="text-[11px] font-medium text-emerald-400 tabular-nums shrink-0">
+              ~₹{Math.floor(topInsight.estimatedMonthlySavingsPaise / 100)}/mo
             </span>
           )}
         </div>

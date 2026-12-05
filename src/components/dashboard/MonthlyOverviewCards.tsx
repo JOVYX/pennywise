@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowDownRight, ArrowUpRight, PiggyBank, Target } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { formatINR } from '../../utils/formatters';
 
@@ -16,111 +15,76 @@ export const MonthlyOverviewCards: React.FC = () => {
   if (budgetPct >= 85) {
     progressColor = 'bg-rose-500';
   } else if (budgetPct >= 70) {
-    progressColor = 'bg-amber-500';
+    progressColor = 'bg-amber-400';
   }
 
   return (
-    <div className="space-y-3">
-      {/* 3 Metric Cards Grid */}
-      <div className="grid grid-cols-3 gap-2">
-        {/* Income Card */}
-        <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-3 flex flex-col justify-between">
-          <div className="flex items-center space-x-1 text-emerald-400 mb-1">
-            <ArrowUpRight className="w-3.5 h-3.5" />
-            <span className="mono text-[9px] font-bold uppercase tracking-wider text-slate-400">
-              INCOME
-            </span>
-          </div>
-          <div className="mono text-sm sm:text-base font-bold text-white truncate tabular-nums tracking-tight">
+    <section className="space-y-4">
+      {/* Compact Monthly Summary Strip */}
+      <div className="grid grid-cols-3 divide-x divide-white/[0.06] py-2 border-y border-white/[0.06]">
+        <div className="pr-3">
+          <div className="text-[11px] text-slate-400 mb-0.5">Income</div>
+          <div className="text-sm font-semibold text-emerald-400 tabular-nums truncate">
             {formatINR(financialSummary.totalIncomeReceivedThisMonthPaise, {
               showPaise: false
             })}
           </div>
-          <span className="mono text-[10px] text-slate-500 mt-0.5">Received</span>
         </div>
 
-        {/* Expenses Card */}
-        <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-3 flex flex-col justify-between">
-          <div className="flex items-center space-x-1 text-rose-400 mb-1">
-            <ArrowDownRight className="w-3.5 h-3.5" />
-            <span className="mono text-[9px] font-bold uppercase tracking-wider text-slate-400">
-              EXPENSE
-            </span>
-          </div>
-          <div className="mono text-sm sm:text-base font-bold text-white truncate tabular-nums tracking-tight">
+        <div className="px-3">
+          <div className="text-[11px] text-slate-400 mb-0.5">Spent</div>
+          <div className="text-sm font-semibold text-white tabular-nums truncate">
             {formatINR(financialSummary.totalExpensesThisMonthPaise, {
               showPaise: false
             })}
           </div>
-          <span className="mono text-[10px] text-slate-500 mt-0.5">Dispatched</span>
         </div>
 
-        {/* Savings Rate Card */}
-        <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-3 flex flex-col justify-between">
-          <div className="flex items-center space-x-1 text-amber-400 mb-1">
-            <PiggyBank className="w-3.5 h-3.5" />
-            <span className="mono text-[9px] font-bold uppercase tracking-wider text-slate-400">
-              SAVINGS
-            </span>
-          </div>
-          <div className="mono text-sm sm:text-base font-bold text-emerald-400 tabular-nums tracking-tight">
+        <div className="pl-3">
+          <div className="text-[11px] text-slate-400 mb-0.5">Saved</div>
+          <div className="text-sm font-semibold text-slate-200 tabular-nums">
             {financialSummary.savingsRatePercentage}%
           </div>
-          <span className="mono text-[10px] text-slate-500 mt-0.5">Retained</span>
         </div>
       </div>
 
-      {/* Budget Utilization Card */}
-      <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-4">
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center space-x-1.5">
-            <Target className="w-4 h-4 text-amber-400" />
-            <span className="mono text-xs font-bold text-white uppercase tracking-wider">MONTHLY BUDGET CONSUMPTION</span>
-          </div>
+      {/* Monthly Budget Bar */}
+      <div>
+        <div className="flex items-center justify-between text-xs mb-2">
+          <span className="font-medium text-slate-300">Monthly budget</span>
           {currentBudget?.overallLimitPaise ? (
-            <span className="mono text-xs font-bold text-slate-300 tabular-nums">
-              {budgetPct}%
+            <span className="text-slate-400 tabular-nums">
+              <span className="text-white font-medium">
+                {formatINR(financialSummary.totalExpensesThisMonthPaise, { showPaise: false })}
+              </span>
+              {' / '}
+              {formatINR(currentBudget.overallLimitPaise, { showPaise: false })}
+              <span className="text-slate-500 ml-1.5">({budgetPct}%)</span>
             </span>
           ) : (
             <button
               type="button"
               onClick={() => setSelectedTab('budgets')}
-              className="mono text-xs font-bold text-amber-400 hover:underline"
+              className="text-xs font-medium text-amber-400 hover:text-amber-300 transition-colors"
             >
-              + SET CAP
+              Set budget
             </button>
           )}
         </div>
 
         {currentBudget?.overallLimitPaise ? (
-          <div>
-            <div className="w-full h-2 bg-[#0b0f17] border border-[#1f293d] rounded-full overflow-hidden mb-2">
-              <div
-                className={`h-full ${progressColor} transition-all duration-300`}
-                style={{ width: `${Math.min(100, budgetPct)}%` }}
-              />
-            </div>
-            <div className="flex justify-between items-center mono text-[11px] text-slate-400">
-              <span>
-                Spent:{' '}
-                <strong className="text-white">
-                  {formatINR(financialSummary.totalExpensesThisMonthPaise)}
-                </strong>
-              </span>
-              <span>
-                Cap:{' '}
-                <strong className="text-slate-300">
-                  {formatINR(currentBudget.overallLimitPaise)}
-                </strong>
-              </span>
-            </div>
+          <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
+            <div
+              className={`h-full ${progressColor} rounded-full transition-all duration-300`}
+              style={{ width: `${Math.min(100, budgetPct)}%` }}
+            />
           </div>
         ) : (
-          <p className="text-xs text-slate-400">
-            No spending cap configured for this month. Set a budget ceiling to monitor burnout pace.
+          <p className="text-xs text-slate-500">
+            No monthly spending limit set yet.
           </p>
         )}
       </div>
-    </div>
+    </section>
   );
 };

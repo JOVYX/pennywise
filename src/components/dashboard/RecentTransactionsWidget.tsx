@@ -1,5 +1,5 @@
 import React from 'react';
-import { ReceiptText, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { formatINR, formatFriendlyDate } from '../../utils/formatters';
 import { CategoryIcon } from '../common/CategoryIcon';
@@ -16,110 +16,94 @@ export const RecentTransactionsWidget: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#111827] border border-[#1f293d] rounded-xl p-5 shadow-sm">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center space-x-2">
-          <ReceiptText className="w-4 h-4 text-amber-400" />
-          <h3 className="mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
-            RECENT TRANSACTIONS
-          </h3>
-        </div>
+    <section className="space-y-2.5">
+      <div className="flex items-center justify-between">
+        <h3 className="text-xs font-medium text-slate-400">
+          Recent transactions
+        </h3>
         {transactions.length > 0 && (
           <button
             type="button"
             onClick={() => setSelectedTab('transactions')}
-            className="mono text-[11px] font-semibold text-slate-400 hover:text-white flex items-center transition-colors"
+            className="text-xs font-medium text-slate-400 hover:text-white flex items-center gap-0.5 transition-colors"
           >
-            <span>ENTRIES ({transactions.length})</span>
-            <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
+            <span>See all</span>
+            <ChevronRight className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
 
       {recent.length === 0 ? (
-        <div className="p-6 text-center rounded-lg bg-[#161e2e] border border-[#28354b]">
-          <div className="w-10 h-10 rounded bg-[#0b0f17] border border-[#1f293d] text-slate-400 flex items-center justify-center mx-auto mb-2.5">
-            <ReceiptText className="w-5 h-5 text-amber-400" />
-          </div>
-          <h4 className="text-sm font-bold text-white mb-1">Journal Empty</h4>
-          <p className="text-xs text-slate-400 mb-3.5 max-w-xs mx-auto">
-            Log campus tapri chai, mess dues, and daily split bills to start tracking.
+        <div className="py-8 px-4 text-center rounded-2xl bg-white/[0.025] border border-white/[0.06]">
+          <h4 className="text-sm font-medium text-slate-200 mb-1">No transactions yet</h4>
+          <p className="text-xs text-slate-400 mb-4 max-w-xs mx-auto">
+            Add your first expense or income to start tracking your month.
           </p>
-          <div className="flex justify-center">
-            <button
-              type="button"
-              onClick={() => {
-                setEditingTx(null);
-                setIsAddTxOpen(true);
-              }}
-              className="px-3.5 py-2 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition-all active:scale-95"
-            >
-              + Record Expense
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setEditingTx(null);
+              setIsAddTxOpen(true);
+            }}
+            className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs transition-colors"
+          >
+            Add transaction
+          </button>
         </div>
       ) : (
-        <div className="divide-y divide-[#1f293d]">
+        <div className="divide-y divide-white/[0.06] border-t border-white/[0.06]">
           {recent.map((tx) => {
             const cat = categoryMap.get(tx.categoryId);
             const isExpense = tx.type === 'expense';
             const isIncome = tx.type === 'income';
 
             return (
-              <div
+              <button
                 key={tx.id}
+                type="button"
                 onClick={() => handleTxClick(tx)}
-                className="py-2.5 flex items-center justify-between cursor-pointer hover:bg-[#161e2e]/80 px-2 -mx-2 rounded transition-colors active:scale-[0.99]"
+                className="w-full py-3 flex items-center justify-between text-left hover:bg-white/[0.02] px-1 -mx-1 rounded-lg transition-colors"
               >
-                <div className="flex items-center space-x-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <div
-                    className="w-8 h-8 rounded flex items-center justify-center shrink-0 border border-[#28354b]"
+                    className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
                     style={{
-                      backgroundColor: cat ? `${cat.color}20` : '#161e2e',
+                      backgroundColor: cat ? `${cat.color}18` : 'rgba(255,255,255,0.05)',
                       color: cat?.color || '#94a3b8'
                     }}
                   >
                     <CategoryIcon name={cat?.icon || 'Receipt'} size={16} />
                   </div>
 
-                  <div>
-                    <div className="text-xs font-bold text-white truncate max-w-[170px]">
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-slate-100 truncate">
                       {tx.merchant || cat?.name || 'Transaction'}
                     </div>
-                    <div className="text-[11px] text-slate-400 flex items-center gap-1">
+                    <div className="text-xs text-slate-400 flex items-center gap-1.5">
                       <span>{formatFriendlyDate(tx.date)}</span>
-                      {tx.subCategory && (
-                        <>
-                          <span className="text-slate-600">•</span>
-                          <span className="truncate max-w-[90px]">{tx.subCategory}</span>
-                        </>
-                      )}
+                      <span className="text-slate-600">·</span>
+                      <span className="uppercase text-[11px]">{tx.paymentMethod}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="text-right">
-                  <div
-                    className={`mono text-xs font-bold tabular-nums ${
-                      isIncome
-                        ? 'text-emerald-400'
-                        : isExpense
-                        ? 'text-rose-400'
-                        : 'text-slate-300'
-                    }`}
-                  >
-                    {isIncome ? '+' : isExpense ? '-' : ''}
-                    {formatINR(tx.amountPaise)}
-                  </div>
-                  <span className="mono text-[9px] uppercase tracking-wider font-semibold px-1.5 py-0.5 rounded bg-[#161e2e] text-slate-400 border border-[#28354b]">
-                    {tx.paymentMethod}
-                  </span>
+                <div
+                  className={`text-sm font-medium tabular-nums shrink-0 pl-3 ${
+                    isIncome
+                      ? 'text-emerald-400'
+                      : isExpense
+                      ? 'text-slate-100'
+                      : 'text-slate-400'
+                  }`}
+                >
+                  {isIncome ? '+' : isExpense ? '-' : ''}
+                  {formatINR(tx.amountPaise)}
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
       )}
-    </div>
+    </section>
   );
 };

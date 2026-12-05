@@ -9,12 +9,12 @@ import { RecentTransactionsWidget } from '../components/dashboard/RecentTransact
 
 export const DashboardView: React.FC = () => {
   return (
-    <div className="space-y-4 px-4 py-3 max-w-md mx-auto animate-in fade-in duration-150">
+    <div className="space-y-6 px-4 pt-4 pb-6 max-w-md mx-auto">
       <BackupWarningBanner />
       <BalanceCard />
       <DailyAllowanceCard />
-      <ActionableInsightCard />
       <MonthlyOverviewCards />
+      <ActionableInsightCard />
       <SavingsGoalWidget />
       <UpcomingBillsWidget />
       <RecentTransactionsWidget />
